@@ -6,6 +6,13 @@ export function getPersonaMetadata(persona: PortfolioPersonaKey): Metadata {
   return {
     title: config.metaTitle,
     description: config.metaDescription,
+    robots:
+      persona === "all"
+        ? undefined
+        : {
+            index: false,
+            follow: false,
+          },
     openGraph: {
       title: config.metaTitle,
       description: config.metaDescription,

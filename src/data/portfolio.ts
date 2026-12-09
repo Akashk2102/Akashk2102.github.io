@@ -592,21 +592,21 @@ export const PERSONA_NAV_LINKS: PersonaNavLink[] = [
     label: "SDE / Backend",
     shortLabel: "SDE",
     description: "Distributed Java 21, Spring Boot, Redis locks, PostgreSQL ACID & Kafka",
-    href: "/sde",
+    href: "/p1",
   },
   {
     id: "fde",
     label: "FDE / Integrations",
     shortLabel: "FDE",
     description: "FastAPI middleware, OAuth 2.0, HMAC webhooks, Redis DLQ & HITL workflows",
-    href: "/fde",
+    href: "/p2",
   },
   {
     id: "aiml",
     label: "AI / ML",
     shortLabel: "AI / ML",
     description: "Hybrid BM25+FAISS RAG, XGBoost + SHAP fraud detection & ONNX serving",
-    href: "/aiml",
+    href: "/p3",
   },
 ];
 
@@ -643,7 +643,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
   },
   sde: {
     id: "sde",
-    href: "/sde",
+    href: "/p1",
     badgeLabel: "SDE / Backend Track",
     navLabel: "SDE",
     metaTitle: "Akash K — Software Development Engineer | Java 21, Spring Boot & Distributed Systems",
@@ -688,11 +688,11 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     primaryResumeId: "sde",
     contactHeading: "Open to Software Development & Backend Engineering Roles",
     contactDescription:
-      "Available for SDE / Backend engineering internships and 2027 new-grad roles. Download the SDE resume directly or reach out via email.",
+      "Available for SDE / Backend engineering internships and 2027 new-grad roles. Download my resume directly or reach out via email.",
   },
   fde: {
     id: "fde",
-    href: "/fde",
+    href: "/p2",
     badgeLabel: "FDE / Integrations Track",
     navLabel: "FDE",
     metaTitle: "Akash K — Forward Deployed Engineer | FastAPI, Webhooks & Agentic Integrations",
@@ -737,11 +737,11 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     primaryResumeId: "fde",
     contactHeading: "Open to Forward Deployed & Integration Engineering Roles",
     contactDescription:
-      "Available for FDE, Integrations, and AI Backend internships and 2027 new-grad roles. Download the FDE resume directly or reach out via email.",
+      "Available for FDE, Integrations, and AI Backend internships and 2027 new-grad roles. Download my resume directly or reach out via email.",
   },
   aiml: {
     id: "aiml",
-    href: "/aiml",
+    href: "/p3",
     badgeLabel: "AI / ML Engineering Track",
     navLabel: "AI / ML",
     metaTitle: "Akash K — AI / ML Engineer | Hybrid RAG, Tabular ML & ONNX Inference",
@@ -786,7 +786,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     primaryResumeId: "aiml",
     contactHeading: "Open to AI / ML & Applied GenAI Engineering Roles",
     contactDescription:
-      "Available for AI/ML and GenAI engineering internships and 2027 new-grad roles. Download the AI/ML resume directly or reach out via email.",
+      "Available for AI/ML and GenAI engineering internships and 2027 new-grad roles. Download my resume directly or reach out via email.",
   },
 };
 

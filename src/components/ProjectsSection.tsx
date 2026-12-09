@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github, Layers } from "lucide-react";
@@ -46,7 +45,7 @@ export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
             </p>
           </div>
 
-          {persona === "all" ? (
+          {persona === "all" && (
             /* Track Filter Tabs */
             <div
               role="tablist"
@@ -73,14 +72,6 @@ export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
                 );
               })}
             </div>
-          ) : (
-            <Link
-              href="/#projects"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-            >
-              <span>View all 9 projects</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
           )}
         </div>
 

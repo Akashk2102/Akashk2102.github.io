@@ -4,6 +4,6 @@ import { getPersonaMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = getPersonaMetadata("fde");
 
-export default function FdePortfolioPage() {
+export default function P2PortfolioPage() {
   return <PortfolioView persona="fde" />;
 }

@@ -15,9 +15,7 @@ interface ContactFooterProps {
 export function ContactFooter({ persona = "all" }: ContactFooterProps) {
   const config = getPersonaConfig(persona);
   const primaryResume = getPrimaryResumeForPersona(persona);
-  const orderedResumes = primaryResume
-    ? [primaryResume, ...RESUME_TRACKS.filter((track) => track.id !== primaryResume.id)]
-    : RESUME_TRACKS;
+  const visibleResumes = primaryResume ? [primaryResume] : RESUME_TRACKS;
 
   return (
     <>
@@ -74,41 +72,30 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
               <div className="lg:col-span-5">
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
                   <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    Download Role-Tailored Resumes
+                    {primaryResume ? "Download Resume (PDF)" : "Download Role-Tailored Resumes"}
                   </div>
                   <div className="mt-3 space-y-2">
-                    {orderedResumes.map((track) => {
-                      const isPrimary = primaryResume?.id === track.id;
-                      return (
-                        <a
-                          key={track.id}
-                          href={track.href}
-                          download={track.filename}
-                          className={`group flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                            isPrimary
-                              ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
-                              : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-                          }`}
-                        >
-                          <span className="flex items-center gap-2">
-                            <span>{track.label}</span>
-                            {isPrimary && (
-                              <span className="rounded border border-[var(--accent-border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
-                                Primary
-                              </span>
-                            )}
-                          </span>
-                          <Download
-                            className={`h-4 w-4 transition-colors ${
-                              isPrimary
-                                ? "text-[var(--accent)]"
-                                : "text-[var(--text-muted)] group-hover:text-[var(--accent)]"
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </a>
-                      );
-                    })}
+                    {visibleResumes.map((track) => (
+                      <a
+                        key={track.id}
+                        href={track.href}
+                        download={track.filename}
+                        className="group flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+                      >
+                        <div className="min-w-0">
+                          <div>{primaryResume ? "Resume — Akash K (PDF)" : track.label}</div>
+                          {primaryResume && (
+                            <p className="mt-0.5 text-xs font-normal leading-relaxed text-[var(--text-muted)]">
+                              {track.description}
+                            </p>
+                          )}
+                        </div>
+                        <Download
+                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent)]"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>

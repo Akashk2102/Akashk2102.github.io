@@ -4,6 +4,6 @@ import { getPersonaMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = getPersonaMetadata("aiml");
 
-export default function AimlPortfolioPage() {
+export default function P3PortfolioPage() {
   return <PortfolioView persona="aiml" />;
 }

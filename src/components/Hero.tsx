@@ -1,20 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowDownRight,
-  ArrowUpRight,
   Download,
   Github,
   GraduationCap,
-  Layers,
   Linkedin,
   Mail,
   MapPin,
 } from "lucide-react";
 import {
-  PERSONA_NAV_LINKS,
   PROFILE,
   getPersonaConfig,
   getPrimaryResumeForPersona,
@@ -30,7 +26,6 @@ interface HeroProps {
 export function Hero({ persona = "all" }: HeroProps) {
   const config = getPersonaConfig(persona);
   const primaryResume = getPrimaryResumeForPersona(persona);
-  const roleLinks = PERSONA_NAV_LINKS.filter((item) => item.id !== "all");
 
   return (
     <section className="relative border-b border-[var(--border)] bg-engineering-grid">
@@ -51,12 +46,6 @@ export function Hero({ persona = "all" }: HeroProps) {
               <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
               {PROFILE.batchBadge} · {PROFILE.cgpaBadge}
             </span>
-            {persona !== "all" && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--text-primary)]">
-                <Layers className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                {config.badgeLabel}
-              </span>
-            )}
           </div>
 
           {/* Name & Headline */}
@@ -84,10 +73,10 @@ export function Hero({ persona = "all" }: HeroProps) {
               <a
                 href={primaryResume.href}
                 download={primaryResume.filename}
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 text-sm font-medium text-[var(--accent)] transition-colors hover:bg-[var(--surface-subtle)]"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] hover:bg-[var(--surface-subtle)]"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download {primaryResume.shortLabel} Resume</span>
+                <span>Download Resume</span>
               </a>
             ) : (
               <ResumeMenu variant="primary" align="left" />
@@ -127,44 +116,12 @@ export function Hero({ persona = "all" }: HeroProps) {
           </div>
         </motion.div>
 
-        {/* Role-Specific Portfolio Router Cards (Shown on Overview /) */}
-        {persona === "all" && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, delay: 0.05, ease: "easeOut" }}
-            className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-3"
-          >
-            {roleLinks.map((role) => (
-              <Link
-                key={role.id}
-                href={role.href}
-                className="group flex items-start justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)]/95 p-4 transition-colors hover:border-[var(--accent-border)]"
-              >
-                <div>
-                  <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent)]">
-                    <span>{role.label} Portfolio</span>
-                    <span className="text-[var(--text-muted)]">{role.href}</span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {role.description}
-                  </p>
-                </div>
-                <ArrowUpRight
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
-                  aria-hidden="true"
-                />
-              </Link>
-            ))}
-          </motion.div>
-        )}
-
         {/* 4-Item Engineering Highlights Strip */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25, delay: 0.08, ease: "easeOut" }}
-          className={`${persona === "all" ? "mt-6" : "mt-12"} grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4`}
+          className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
           {config.highlights.map((item) => (
             <div
