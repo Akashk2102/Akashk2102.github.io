@@ -1,19 +1,33 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github, Layers } from "lucide-react";
-import { PROJECT_TRACKS, PROJECTS, type Project, type ProjectTrack } from "@/data/portfolio";
+import {
+  PROJECT_TRACKS,
+  PROJECTS,
+  getPersonaConfig,
+  type PortfolioPersonaKey,
+  type Project,
+  type ProjectTrack,
+} from "@/data/portfolio";
 import { ProjectDrawer } from "./ProjectDrawer";
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  persona?: PortfolioPersonaKey;
+}
+
+export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
+  const config = getPersonaConfig(persona);
   const [activeTrack, setActiveTrack] = useState<"all" | ProjectTrack>("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
+  const effectiveTrack = persona === "all" ? activeTrack : config.projectTrack;
   const filteredProjects =
-    activeTrack === "all"
+    effectiveTrack === "all"
       ? PROJECTS
-      : PROJECTS.filter((project) => project.track === activeTrack);
+      : PROJECTS.filter((project) => project.track === effectiveTrack);
 
   return (
     <section id="projects" className="border-b border-[var(--border)] py-16 sm:py-20">
@@ -22,43 +36,52 @@ export function ProjectsSection() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Selected Engineering Work
+              {config.projectsEyebrow}
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              Production Systems &amp; Research
+              {config.projectsHeading}
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-              9 repositories spanning concurrency-safe Java backends, OAuth/webhook integration
-              middleware, and evaluated ML/RAG pipelines.
+              {config.projectsDescription}
             </p>
           </div>
 
-          {/* Track Filter Tabs */}
-          <div
-            role="tablist"
-            aria-label="Filter projects by engineering track"
-            className="flex flex-wrap gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1"
-          >
-            {PROJECT_TRACKS.map((tab) => {
-              const isActive = activeTrack === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTrack(tab.id)}
-                  className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
-                    isActive
-                      ? "bg-[var(--text-primary)] text-[var(--bg)]"
-                      : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {tab.label} ({tab.count})
-                </button>
-              );
-            })}
-          </div>
+          {persona === "all" ? (
+            /* Track Filter Tabs */
+            <div
+              role="tablist"
+              aria-label="Filter projects by engineering track"
+              className="flex flex-wrap gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1"
+            >
+              {PROJECT_TRACKS.map((tab) => {
+                const isActive = activeTrack === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveTrack(tab.id)}
+                    className={`rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+                      isActive
+                        ? "bg-[var(--text-primary)] text-[var(--bg)]"
+                        : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {tab.label} ({tab.count})
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <Link
+              href="/#projects"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+            >
+              <span>View all 9 projects</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
         {/* Project Grid */}

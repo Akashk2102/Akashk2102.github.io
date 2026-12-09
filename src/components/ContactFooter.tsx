@@ -1,8 +1,24 @@
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
-import { PROFILE, RESUME_TRACKS } from "@/data/portfolio";
+import {
+  PROFILE,
+  RESUME_TRACKS,
+  getPersonaConfig,
+  getPrimaryResumeForPersona,
+  type PortfolioPersonaKey,
+} from "@/data/portfolio";
 import { CopyEmailButton } from "./CopyEmailButton";
 
-export function ContactFooter() {
+interface ContactFooterProps {
+  persona?: PortfolioPersonaKey;
+}
+
+export function ContactFooter({ persona = "all" }: ContactFooterProps) {
+  const config = getPersonaConfig(persona);
+  const primaryResume = getPrimaryResumeForPersona(persona);
+  const orderedResumes = primaryResume
+    ? [primaryResume, ...RESUME_TRACKS.filter((track) => track.id !== primaryResume.id)]
+    : RESUME_TRACKS;
+
   return (
     <>
       <section id="contact" className="py-16 sm:py-20">
@@ -14,11 +30,10 @@ export function ContactFooter() {
                   Get in Touch
                 </p>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                  Open to SWE, Backend, FDE &amp; AI/ML Internships
+                  {config.contactHeading}
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
-                  Available for engineering internships and new-grad roles (2027 batch). Reach out
-                  directly via email or review my role-tailored resumes.
+                  {config.contactDescription}
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -62,20 +77,38 @@ export function ContactFooter() {
                     Download Role-Tailored Resumes
                   </div>
                   <div className="mt-3 space-y-2">
-                    {RESUME_TRACKS.map((track) => (
-                      <a
-                        key={track.id}
-                        href={track.href}
-                        download={track.filename}
-                        className="group flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-                      >
-                        <span>{track.label}</span>
-                        <Download
-                          className="h-4 w-4 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent)]"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    ))}
+                    {orderedResumes.map((track) => {
+                      const isPrimary = primaryResume?.id === track.id;
+                      return (
+                        <a
+                          key={track.id}
+                          href={track.href}
+                          download={track.filename}
+                          className={`group flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                            isPrimary
+                              ? "border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]"
+                              : "border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2">
+                            <span>{track.label}</span>
+                            {isPrimary && (
+                              <span className="rounded border border-[var(--accent-border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
+                                Primary
+                              </span>
+                            )}
+                          </span>
+                          <Download
+                            className={`h-4 w-4 transition-colors ${
+                              isPrimary
+                                ? "text-[var(--accent)]"
+                                : "text-[var(--text-muted)] group-hover:text-[var(--accent)]"
+                            }`}
+                            aria-hidden="true"
+                          />
+                        </a>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

@@ -1,4 +1,34 @@
 export type ProjectTrack = "backend" | "fde" | "aiml";
+export type PortfolioPersonaKey = "all" | "sde" | "fde" | "aiml";
+
+export interface PersonaNavLink {
+  id: PortfolioPersonaKey;
+  label: string;
+  shortLabel: string;
+  description: string;
+  href: string;
+}
+
+export interface PersonaConfig {
+  id: PortfolioPersonaKey;
+  href: string;
+  badgeLabel: string;
+  navLabel: string;
+  metaTitle: string;
+  metaDescription: string;
+  headline: string;
+  tagline: string;
+  highlights: HighlightItem[];
+  projectTrack: "all" | ProjectTrack;
+  projectsEyebrow: string;
+  projectsHeading: string;
+  projectsDescription: string;
+  skillsDescription: string;
+  skillCategoryOrder: string[];
+  primaryResumeId?: "sde" | "fde" | "aiml";
+  contactHeading: string;
+  contactDescription: string;
+}
 
 export interface Project {
   id: string;
@@ -322,28 +352,29 @@ export const PROJECTS: Project[] = [
   {
     id: "p04-algorithmic-diversity",
     title: "P04 — Algorithmic Diversity Retrieval",
-    subtitle: "Algorithm-Aware Retrieval for Code Generation",
+    subtitle: "Hybrid BM25 + FAISS RAG & Diversity Re-Ranking",
     track: "aiml",
     trackLabel: "AI / ML & GenAI",
     repoUrl: "https://github.com/Akashk2102/p04-algorithmic-diversity",
     summary:
-      "Research pipeline evaluating whether algorithm-aware retrieval improves LLM code generation context over semantic similarity alone.",
+      "Hybrid BM25 + FAISS RAG pipeline and Stage-2 diversity re-ranker evaluating whether algorithm-aware retrieval improves LLM code generation context over semantic similarity alone.",
     problem:
       "Dense semantic retrieval frequently fills tight prompt token budgets with near-duplicate examples, limiting algorithmic coverage for code generation.",
     architecture: [
-      "Processed 2,000 NVIDIA OpenCodeReasoning samples (1,983 unique problem IDs) with zero-leakage GroupShuffleSplit and 19 algorithm families (0.8837 validation Micro F1).",
-      "Benchmarked Random, Semantic FAISS (all-MiniLM-L6-v2), MMR, and Algorithm-Aware scoring under a strict 1,500-token budget across 3 seeds (1,200 test queries/method).",
-      "Achieved 0.3910 Recall@K & 0.4775 algorithm coverage vs. 0.3279 / 0.3992 semantic FAISS, while reducing redundancy (0.0154 vs 0.4588) and prompt tokens (1,181 vs 1,424); executed via qwen2.5-coder:1.5b (Ollama) in an isolated python -I runner with 13 passing Pytest tests.",
+      "Processed NVIDIA OpenCodeReasoning with problem-id GroupShuffleSplit (70/10/20, zero overlap) and 19 algorithm tags audited against gold labels (0.8837 Micro F1, 0.9048 Precision, 0.8636 Recall).",
+      "Built vectorized train-only Okapi BM25 + all-MiniLM-L6-v2 FAISS fused via RRF (alpha=0.5, rrf_k=60) with a Stage-2 greedy diversity re-ranker (top-100 pool) benchmarked across 6 strategies and 3 seeds under a 1,500-token budget.",
+      "Hybrid re-ranking reached 0.7506 gold Recall@K & 0.8889 gold MRR while cutting redundancy 44.3% (0.2555 vs 0.4588) in 6.42 ms/query; algorithm-aware retrieval lifted input Recall@K to 0.3910 vs 0.3279 semantic FAISS, with graded nDCG@K, python -I sandbox runner, and 15 passing Pytest tests.",
     ],
     verifiedMetrics: [
-      "0.3910 Recall@K (vs 0.3279)",
-      "0.4775 coverage (vs 0.3992)",
-      "13 passing Pytest tests",
+      "0.7506 gold Recall@K · 0.8889 MRR",
+      "44.3% less redundancy · 6.42 ms",
+      "0.3910 input Recall@K · 15 Pytest",
     ],
     stack: [
       "Python",
       "Sentence Transformers",
       "FAISS",
+      "BM25",
       "Qwen2.5-Coder",
       "Ollama",
       "Pandas",
@@ -547,3 +578,232 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: "Oct 2025",
   },
 ];
+
+export const PERSONA_NAV_LINKS: PersonaNavLink[] = [
+  {
+    id: "all",
+    label: "All Tracks",
+    shortLabel: "Overview",
+    description: "Complete 9-project engineering overview across SDE, FDE, and AI/ML",
+    href: "/",
+  },
+  {
+    id: "sde",
+    label: "SDE / Backend",
+    shortLabel: "SDE",
+    description: "Distributed Java 21, Spring Boot, Redis locks, PostgreSQL ACID & Kafka",
+    href: "/sde",
+  },
+  {
+    id: "fde",
+    label: "FDE / Integrations",
+    shortLabel: "FDE",
+    description: "FastAPI middleware, OAuth 2.0, HMAC webhooks, Redis DLQ & HITL workflows",
+    href: "/fde",
+  },
+  {
+    id: "aiml",
+    label: "AI / ML",
+    shortLabel: "AI / ML",
+    description: "Hybrid BM25+FAISS RAG, XGBoost + SHAP fraud detection & ONNX serving",
+    href: "/aiml",
+  },
+];
+
+export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
+  all: {
+    id: "all",
+    href: "/",
+    badgeLabel: "Engineering Overview",
+    navLabel: "Overview",
+    metaTitle: "Akash K — Software Engineer | Distributed Systems, APIs & Applied AI",
+    metaDescription:
+      "B.Tech CSE Undergraduate (2027 Batch) in Bengaluru, India building concurrency-safe Java/Spring Boot backends, FastAPI integration middleware, and evaluated ML/RAG pipelines.",
+    headline: PROFILE.headline,
+    tagline: PROFILE.tagline,
+    highlights: ENGINEERING_HIGHLIGHTS,
+    projectTrack: "all",
+    projectsEyebrow: "Selected Engineering Work",
+    projectsHeading: "Production Systems & Research",
+    projectsDescription:
+      "9 repositories spanning concurrency-safe Java backends, OAuth/webhook integration middleware, and evaluated ML/RAG pipelines.",
+    skillsDescription:
+      "Categorized by domain across backend systems, integration protocols, applied ML, and cloud infrastructure.",
+    skillCategoryOrder: [
+      "Languages",
+      "Backend & APIs",
+      "Databases, Caching & Queues",
+      "AI / ML & GenAI",
+      "Cloud, Testing & DevOps",
+      "Core CS",
+    ],
+    contactHeading: "Open to SWE, Backend, FDE & AI/ML Internships",
+    contactDescription:
+      "Available for engineering internships and new-grad roles (2027 batch). Reach out directly via email or download a role-tailored resume.",
+  },
+  sde: {
+    id: "sde",
+    href: "/sde",
+    badgeLabel: "SDE / Backend Track",
+    navLabel: "SDE",
+    metaTitle: "Akash K — Software Development Engineer | Java 21, Spring Boot & Distributed Systems",
+    metaDescription:
+      "SDE & Backend portfolio of Akash K (Bengaluru, 2027 B.Tech CSE): VelocitySeat concurrency locks, LinkSphere rate-limited redirects, and ShopSphere RBAC APIs.",
+    headline: "Software Development Engineer · Distributed Systems & Concurrency-Safe Backends",
+    tagline:
+      "B.Tech CSE Undergraduate (2027 Batch) building Java 21 & Spring Boot services with Redis Lua atomic holds, PostgreSQL row-level locking, Kafka event pipelines, and JUnit 5 test suites.",
+    highlights: [
+      {
+        title: "Java 21 & Spring Boot 3",
+        description: "REST APIs, Spring Security JWT & RBAC",
+      },
+      {
+        title: "Concurrency & ACID Safety",
+        description: "Redis SET NX EX Lua holds & SELECT ... FOR UPDATE",
+      },
+      {
+        title: "Async & Event Systems",
+        description: "Apache Kafka consumers, @Async & rate limiters",
+      },
+      {
+        title: "Verified Backend Testing",
+        description: "22 JUnit 5 / Mockito tests & Docker Compose",
+      },
+    ],
+    projectTrack: "backend",
+    projectsEyebrow: "Backend & Distributed Systems",
+    projectsHeading: "Core SDE Engineering Projects",
+    projectsDescription:
+      "3 full-stack Java/Spring Boot repositories focused on concurrency control, low-latency caching, idempotency, and ACID persistence.",
+    skillsDescription:
+      "Prioritized for backend engineering: Java 21, Spring Boot, PostgreSQL, Redis, Kafka, and distributed systems testing.",
+    skillCategoryOrder: [
+      "Languages",
+      "Backend & APIs",
+      "Databases, Caching & Queues",
+      "Cloud, Testing & DevOps",
+      "Core CS",
+      "AI / ML & GenAI",
+    ],
+    primaryResumeId: "sde",
+    contactHeading: "Open to Software Development & Backend Engineering Roles",
+    contactDescription:
+      "Available for SDE / Backend engineering internships and 2027 new-grad roles. Download the SDE resume directly or reach out via email.",
+  },
+  fde: {
+    id: "fde",
+    href: "/fde",
+    badgeLabel: "FDE / Integrations Track",
+    navLabel: "FDE",
+    metaTitle: "Akash K — Forward Deployed Engineer | FastAPI, Webhooks & Agentic Integrations",
+    metaDescription:
+      "Forward Deployed & Integration Engineering portfolio of Akash K: IntegrationHub (82 Pytest), ConnectFlow Gemini tool calling (36 Pytest), and SupportOps Redis DLQ (26 Pytest).",
+    headline: "Forward Deployed Engineer · Production APIs, Webhooks & Agentic Workflows",
+    tagline:
+      "B.Tech CSE Undergraduate (2027 Batch) shipping OAuth 2.0 connector middleware, constant-time HMAC webhook verification, async Redis DLQ workers, and HITL-gated Gemini/OpenAI automations.",
+    highlights: [
+      {
+        title: "FastAPI & SQLAlchemy 2.0",
+        description: "OpenAPI contracts, RBAC & 409 idempotency",
+      },
+      {
+        title: "Auth & Webhook Security",
+        description: "OAuth 2.0, Fernet encryption & HMAC-SHA256",
+      },
+      {
+        title: "Agentic Tool Calling & HITL",
+        description: "Pydantic JSON, Gemini/OpenAI & approval gates",
+      },
+      {
+        title: "Reliability & Recovery",
+        description: "Redis backoff + DLQ, runbooks & 144 Pytest tests",
+      },
+    ],
+    projectTrack: "fde",
+    projectsEyebrow: "API Middleware & Customer Engineering",
+    projectsHeading: "Forward Deployed & Integration Systems",
+    projectsDescription:
+      "3 Python/FastAPI repositories built for secure third-party integrations, reliable async job delivery, and human-in-the-loop AI workflows.",
+    skillsDescription:
+      "Prioritized for integration and forward-deployed engineering: FastAPI, OAuth 2.0, HMAC webhooks, Redis queues, and LLM orchestration.",
+    skillCategoryOrder: [
+      "Backend & APIs",
+      "Databases, Caching & Queues",
+      "AI / ML & GenAI",
+      "Languages",
+      "Cloud, Testing & DevOps",
+      "Core CS",
+    ],
+    primaryResumeId: "fde",
+    contactHeading: "Open to Forward Deployed & Integration Engineering Roles",
+    contactDescription:
+      "Available for FDE, Integrations, and AI Backend internships and 2027 new-grad roles. Download the FDE resume directly or reach out via email.",
+  },
+  aiml: {
+    id: "aiml",
+    href: "/aiml",
+    badgeLabel: "AI / ML Engineering Track",
+    navLabel: "AI / ML",
+    metaTitle: "Akash K — AI / ML Engineer | Hybrid RAG, Tabular ML & ONNX Inference",
+    metaDescription:
+      "AI / ML portfolio of Akash K: P04 Hybrid BM25+FAISS RAG (0.7506 gold Recall@K, 6.42 ms), FraudGuard XGBoost + SHAP (0.9763 ROC-AUC), and Emotix AI ONNX serving.",
+    headline: "AI / ML Engineer · Hybrid RAG Retrieval, Leak-Free ML & Low-Latency Inference",
+    tagline:
+      "B.Tech CSE Undergraduate (2027 Batch) building hybrid BM25 + FAISS re-ranking pipelines, leak-free chronological XGBoost models with SHAP & MLflow, and ONNX-accelerated PyTorch APIs.",
+    highlights: [
+      {
+        title: "Hybrid RAG & Re-Ranking",
+        description: "BM25 + FAISS RRF fusion & diversity re-ranking",
+      },
+      {
+        title: "Leak-Free Tabular ML",
+        description: "Chronological splits, SMOTE in CV & SHAP",
+      },
+      {
+        title: "PyTorch & ONNX Runtime",
+        description: "ResNet-18 CPU optimization (2.34x speedup)",
+      },
+      {
+        title: "Rigorous Offline Evals",
+        description: "Recall@K, MRR, graded nDCG@K & MLflow tracking",
+      },
+    ],
+    projectTrack: "aiml",
+    projectsEyebrow: "Applied ML, Retrieval & Inference",
+    projectsHeading: "AI / ML & Retrieval Systems",
+    projectsDescription:
+      "3 evaluated ML and retrieval pipelines emphasizing zero data leakage, multi-seed benchmarking, explainability, and fast CPU serving.",
+    skillsDescription:
+      "Prioritized for AI/ML engineering: retrieval evaluation, PyTorch, XGBoost, SHAP, MLflow, ONNX Runtime, and FastAPI model serving.",
+    skillCategoryOrder: [
+      "AI / ML & GenAI",
+      "Languages",
+      "Backend & APIs",
+      "Databases, Caching & Queues",
+      "Cloud, Testing & DevOps",
+      "Core CS",
+    ],
+    primaryResumeId: "aiml",
+    contactHeading: "Open to AI / ML & Applied GenAI Engineering Roles",
+    contactDescription:
+      "Available for AI/ML and GenAI engineering internships and 2027 new-grad roles. Download the AI/ML resume directly or reach out via email.",
+  },
+};
+
+export function getPersonaConfig(persona: PortfolioPersonaKey): PersonaConfig {
+  return PERSONA_CONFIGS[persona];
+}
+
+export function getSkillsForPersona(persona: PortfolioPersonaKey): SkillCategory[] {
+  const order = PERSONA_CONFIGS[persona].skillCategoryOrder;
+  const byCategory = new Map(SKILL_CATEGORIES.map((item) => [item.category, item]));
+  return order
+    .map((category) => byCategory.get(category))
+    .filter((item): item is SkillCategory => Boolean(item));
+}
+
+export function getPrimaryResumeForPersona(persona: PortfolioPersonaKey): ResumeTrack | undefined {
+  const id = PERSONA_CONFIGS[persona].primaryResumeId;
+  if (!id) return undefined;
+  return RESUME_TRACKS.find((track) => track.id === id);
+}

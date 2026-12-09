@@ -1,6 +1,17 @@
-import { SKILL_CATEGORIES } from "@/data/portfolio";
+import {
+  getPersonaConfig,
+  getSkillsForPersona,
+  type PortfolioPersonaKey,
+} from "@/data/portfolio";
 
-export function SkillsMatrix() {
+interface SkillsMatrixProps {
+  persona?: PortfolioPersonaKey;
+}
+
+export function SkillsMatrix({ persona = "all" }: SkillsMatrixProps) {
+  const config = getPersonaConfig(persona);
+  const categories = getSkillsForPersona(persona);
+
   return (
     <section id="skills" className="border-b border-[var(--border)] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -12,13 +23,12 @@ export function SkillsMatrix() {
             Skills &amp; Engineering Stack
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-            Categorized by domain across backend systems, integration protocols, applied ML, and
-            cloud infrastructure.
+            {config.skillsDescription}
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {SKILL_CATEGORIES.map((group) => (
+          {categories.map((group) => (
             <div
               key={group.category}
               className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"

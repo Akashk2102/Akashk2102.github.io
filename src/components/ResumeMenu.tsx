@@ -8,9 +8,14 @@ import { RESUME_TRACKS } from "@/data/portfolio";
 interface ResumeMenuProps {
   variant?: "primary" | "compact";
   align?: "left" | "right";
+  activeTrackId?: string;
 }
 
-export function ResumeMenu({ variant = "primary", align = "left" }: ResumeMenuProps) {
+export function ResumeMenu({
+  variant = "primary",
+  align = "left",
+  activeTrackId,
+}: ResumeMenuProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -81,8 +86,13 @@ export function ResumeMenu({ variant = "primary", align = "left" }: ResumeMenuPr
                   className="group flex items-start justify-between gap-3 rounded-lg px-2.5 py-2.5 transition-colors hover:bg-[var(--surface-subtle)]"
                 >
                   <div className="min-w-0">
-                    <div className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)]">
-                      {track.label}
+                    <div className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+                      <span>{track.label}</span>
+                      {activeTrackId === track.id && (
+                        <span className="rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--accent)]">
+                          Current
+                        </span>
+                      )}
                     </div>
                     <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">
                       {track.description}
