@@ -24,7 +24,7 @@ export interface PersonaConfig {
   projectsHeading: string;
   projectsDescription: string;
   skillsDescription: string;
-  skillCategoryOrder: string[];
+  skills: SkillCategory[];
   primaryResumeId?: "sde" | "fde" | "aiml";
   contactHeading: string;
   contactDescription: string;
@@ -629,14 +629,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       "9 repositories spanning concurrency-safe Java backends, OAuth/webhook integration middleware, and evaluated ML/RAG pipelines.",
     skillsDescription:
       "Categorized by domain across backend systems, integration protocols, applied ML, and cloud infrastructure.",
-    skillCategoryOrder: [
-      "Languages",
-      "Backend & APIs",
-      "Databases, Caching & Queues",
-      "AI / ML & GenAI",
-      "Cloud, Testing & DevOps",
-      "Core CS",
-    ],
+    skills: SKILL_CATEGORIES,
     contactHeading: "Open to SWE, Backend, FDE & AI/ML Internships",
     contactDescription:
       "Available for engineering internships and new-grad roles (2027 batch). Reach out directly via email or download a role-tailored resume.",
@@ -676,14 +669,32 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsDescription:
       "3 full-stack Java/Spring Boot repositories focused on concurrency control, low-latency caching, idempotency, and ACID persistence.",
     skillsDescription:
-      "Prioritized for backend engineering: Java 21, Spring Boot, PostgreSQL, Redis, Kafka, and distributed systems testing.",
-    skillCategoryOrder: [
-      "Languages",
-      "Backend & APIs",
-      "Databases, Caching & Queues",
-      "Cloud, Testing & DevOps",
-      "Core CS",
-      "AI / ML & GenAI",
+      "Core languages, backend frameworks, distributed data stores, frontend tooling, and automated testing.",
+    skills: [
+      {
+        category: "Programming Languages",
+        items: ["Java (Core & 21)", "Python", "C", "C++", "TypeScript", "JavaScript", "SQL"],
+      },
+      {
+        category: "Backend & Security",
+        items: ["Spring Boot", "JPA/Hibernate", "REST APIs", "Microservices", "Spring Security", "JWT"],
+      },
+      {
+        category: "Databases & Messaging",
+        items: ["PostgreSQL", "MySQL", "Redis", "MongoDB", "Apache Kafka", "Indexing", "Transactions"],
+      },
+      {
+        category: "Cloud, DevOps & Testing",
+        items: ["AWS (EC2, S3)", "Docker", "Linux", "Git/GitHub", "CI/CD", "Unit Testing", "JUnit 5", "Mockito", "Postman"],
+      },
+      {
+        category: "Frontend & Practices",
+        items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "System Design", "Agile/Scrum"],
+      },
+      {
+        category: "Core CS",
+        items: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "SDLC"],
+      },
     ],
     primaryResumeId: "sde",
     contactHeading: "Open to Software Development & Backend Engineering Roles",
@@ -725,14 +736,32 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsDescription:
       "3 Python/FastAPI repositories built for secure third-party integrations, reliable async job delivery, and human-in-the-loop AI workflows.",
     skillsDescription:
-      "Prioritized for integration and forward-deployed engineering: FastAPI, OAuth 2.0, HMAC webhooks, Redis queues, and LLM orchestration.",
-    skillCategoryOrder: [
-      "Backend & APIs",
-      "Databases, Caching & Queues",
-      "AI / ML & GenAI",
-      "Languages",
-      "Cloud, Testing & DevOps",
-      "Core CS",
+      "API integration protocols, webhook security, async queues, agentic workflows, and partner engineering.",
+    skills: [
+      {
+        category: "API & Integrations",
+        items: ["REST APIs", "Webhooks", "HMAC-SHA256", "OAuth 2.0", "JWT", "Fernet", "Idempotency"],
+      },
+      {
+        category: "Data & Queues",
+        items: ["PostgreSQL", "SQLAlchemy", "Redis (Rate Limits, DLQ)", "Apache Kafka", "Pydantic", "ETL"],
+      },
+      {
+        category: "AI & Agentic Workflows",
+        items: ["Gemini API", "OpenAI API", "RAG", "Tool Calling", "Structured JSON", "HITL"],
+      },
+      {
+        category: "Languages & CS",
+        items: ["Python (FastAPI)", "Java (Spring Boot)", "TypeScript", "SQL", "Bash", "DSA", "OOP"],
+      },
+      {
+        category: "Cloud, Testing & Docs",
+        items: ["AWS (EC2, S3)", "Docker", "Linux", "Pytest", "Ruff", "cURL", "Postman", "OpenAPI", "Alembic"],
+      },
+      {
+        category: "Forward Deployed Skills",
+        items: ["Client Troubleshooting", "RCA", "Partner Runbooks", "RBAC", "Agile/Scrum"],
+      },
     ],
     primaryResumeId: "fde",
     contactHeading: "Open to Forward Deployed & Integration Engineering Roles",
@@ -774,14 +803,32 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsDescription:
       "3 evaluated ML and retrieval pipelines emphasizing zero data leakage, multi-seed benchmarking, explainability, and fast CPU serving.",
     skillsDescription:
-      "Prioritized for AI/ML engineering: retrieval evaluation, PyTorch, XGBoost, SHAP, MLflow, ONNX Runtime, and FastAPI model serving.",
-    skillCategoryOrder: [
-      "AI / ML & GenAI",
-      "Languages",
-      "Backend & APIs",
-      "Databases, Caching & Queues",
-      "Cloud, Testing & DevOps",
-      "Core CS",
+      "Retrieval evaluation, tabular ML, PyTorch computer vision, ONNX serving, and MLOps tooling.",
+    skills: [
+      {
+        category: "Retrieval & GenAI",
+        items: ["PyTorch", "Sentence Transformers", "FAISS", "BM25", "Hybrid RAG", "MMR", "Ollama", "Gemini API"],
+      },
+      {
+        category: "Machine Learning & Evals",
+        items: ["Scikit-learn", "XGBoost", "Random Forest", "Isolation Forest", "SMOTE", "SHAP", "Recall@K / MRR / nDCG@K"],
+      },
+      {
+        category: "Computer Vision & Serving",
+        items: ["OpenCV", "Haar Cascade", "CLAHE", "CNNs", "ResNet-18", "ONNX Runtime"],
+      },
+      {
+        category: "Languages & Data",
+        items: ["Python", "SQL", "C++", "NumPy", "Pandas", "SciPy", "Matplotlib", "Seaborn", "Jupyter"],
+      },
+      {
+        category: "MLOps, Testing & Cloud",
+        items: ["FastAPI", "MLflow", "Pytest", "Docker", "AWS (EC2, S3)", "REST APIs", "Git/GitHub"],
+      },
+      {
+        category: "Core CS & Math",
+        items: ["Data Structures & Algorithms", "Probability", "Statistics", "Linear Algebra", "DBMS"],
+      },
     ],
     primaryResumeId: "aiml",
     contactHeading: "Open to AI / ML & Applied GenAI Engineering Roles",
@@ -795,11 +842,7 @@ export function getPersonaConfig(persona: PortfolioPersonaKey): PersonaConfig {
 }
 
 export function getSkillsForPersona(persona: PortfolioPersonaKey): SkillCategory[] {
-  const order = PERSONA_CONFIGS[persona].skillCategoryOrder;
-  const byCategory = new Map(SKILL_CATEGORIES.map((item) => [item.category, item]));
-  return order
-    .map((category) => byCategory.get(category))
-    .filter((item): item is SkillCategory => Boolean(item));
+  return PERSONA_CONFIGS[persona].skills;
 }
 
 export function getPrimaryResumeForPersona(persona: PortfolioPersonaKey): ResumeTrack | undefined {
