@@ -162,11 +162,11 @@ export const PROJECTS: Project[] = [
       "2-phase concurrency defense: Redis atomic SET NX EX Lua holds (10-min TTL + atomic multi-seat rollback) paired with PostgreSQL SELECT ... FOR UPDATE row locks and unique constraints.",
       "Idempotency-Key header enforcement for safe payment/checkout retries.",
       "Asynchronous ticket dispatch and analytics via Apache Kafka consumers.",
-      "Containerized via Docker Compose + Nginx; 22 JUnit 5 / Mockito unit tests across 7 service/Kafka classes.",
+      "Containerized via Docker Compose + Nginx with 7 Kubernetes manifests (HPA, liveness/readiness probes), Micrometer Prometheus telemetry (/actuator/prometheus), GitHub Actions CI, and 32 passing JUnit 5 / Mockito tests.",
     ],
     verifiedMetrics: [
-      "22 JUnit 5 / Mockito tests",
-      "7 service/Kafka classes",
+      "32 JUnit 5 / Mockito tests",
+      "Prometheus + K8s (HPA) + CI/CD",
       "10-min Lua TTL + atomic rollback",
     ],
     stack: [
@@ -179,6 +179,9 @@ export const PROJECTS: Project[] = [
       "React",
       "TypeScript",
       "Docker",
+      "Kubernetes",
+      "Prometheus",
+      "GitHub Actions",
       "JUnit 5",
     ],
   },
@@ -228,12 +231,12 @@ export const PROJECTS: Project[] = [
     architecture: [
       "37 REST endpoints across 9 controllers secured with Spring Security JWT and Customer/Admin RBAC.",
       "Built-in Stripe-style simulated PaymentIntent + webhook gateway (pi_test_..., payment_intent.succeeded) for end-to-end checkout state transitions.",
-      "ACID inventory deduction/restock audit logs, Swagger UI (/swagger-ui.html), and Spring Boot Actuator health/metrics endpoints.",
+      "ACID inventory deduction/restock audit logs, Swagger UI (/swagger-ui.html), Micrometer Prometheus counters (/actuator/prometheus), GitHub Actions CI, and 13 passing Maven/JUnit tests.",
     ],
     verifiedMetrics: [
       "37 REST endpoints",
-      "9 controllers",
-      "ACID inventory audit logs",
+      "13 passing JUnit tests",
+      "Prometheus + ACID audit logs",
     ],
     stack: [
       "Java",
@@ -244,7 +247,8 @@ export const PROJECTS: Project[] = [
       "React",
       "TypeScript",
       "Docker",
-      "Nginx",
+      "Prometheus",
+      "GitHub Actions",
     ],
   },
 
@@ -294,24 +298,26 @@ export const PROJECTS: Project[] = [
     problem:
       "Automated support webhooks must reject forged payloads, deduplicate retried deliveries, and guard financial actions like refunds behind explicit human approval.",
     architecture: [
-      "20 OpenAPI HTTP operations in async FastAPI (SQLAlchemy 2.0), plus Swagger/ReDoc documentation and dashboard routes.",
+      "OpenAPI REST operations plus Strawberry GraphQL (/graphql) in async FastAPI (SQLAlchemy 2.0), Swagger/ReDoc docs, and an exported Postman v2.1 collection.",
       "Constant-time Base64 HMAC-SHA256 inbound webhook verification and unique database-enforced provider_message_id idempotency.",
-      "Google Gemini structured JSON tool calling (fetch_order_status, create_support_ticket, and HITL approval-gated issue_refund), backed by 36 passing Pytest tests.",
+      "Google Gemini structured JSON tool calling and MCPServer bridge (fetch_order_status, create_support_ticket, and HITL approval-gated issue_refund), GitHub Actions CI, and 41 passing Pytest tests.",
     ],
     verifiedMetrics: [
-      "36 passing Pytest tests",
-      "20 OpenAPI operations",
-      "HITL refund gating",
+      "41 passing Pytest tests",
+      "GraphQL + REST + MCP Server",
+      "HITL refund gating + Postman",
     ],
     stack: [
       "Python",
       "FastAPI",
+      "GraphQL",
+      "MCP",
       "SQLAlchemy",
       "PostgreSQL",
       "Gemini API",
       "Pydantic",
       "Pytest",
-      "OpenAPI",
+      "Postman",
     ],
   },
   {
@@ -363,21 +369,22 @@ export const PROJECTS: Project[] = [
     architecture: [
       "Processed NVIDIA OpenCodeReasoning with problem-id GroupShuffleSplit (70/10/20, zero overlap) and 19 algorithm tags audited against gold labels (0.8837 Micro F1, 0.9048 Precision, 0.8636 Recall).",
       "Built vectorized train-only Okapi BM25 + all-MiniLM-L6-v2 FAISS fused via RRF (alpha=0.5, rrf_k=60) with a Stage-2 greedy diversity re-ranker (top-100 pool) benchmarked across 6 strategies and 3 seeds under a 1,500-token budget.",
-      "Hybrid re-ranking reached 0.7506 gold Recall@K & 0.8889 gold MRR while cutting redundancy 44.3% (0.2555 vs 0.4588) in 6.42 ms/query; algorithm-aware retrieval lifted input Recall@K to 0.3910 vs 0.3279 semantic FAISS, with graded nDCG@K, python -I sandbox runner, and 15 passing Pytest tests.",
+      "Hybrid re-ranking reached 0.7506 gold Recall@K & 0.8889 gold MRR while cutting redundancy 44.3% (0.2555 vs 0.4588) in 6.42 ms/query; extended with a LangGraph stateful stderr-repair loop, FastMCP server (search_algorithmic_examples, tag_problem_algorithms, execute_python_sandbox), Gemini API + Ollama adapters, python -I sandbox runner, and 19 passing Pytest tests.",
     ],
     verifiedMetrics: [
       "0.7506 gold Recall@K · 0.8889 MRR",
-      "44.3% less redundancy · 6.42 ms",
-      "0.3910 input Recall@K · 15 Pytest",
+      "LangGraph + FastMCP + Gemini",
+      "44.3% less redundancy · 19 Pytest",
     ],
     stack: [
       "Python",
+      "LangGraph",
+      "MCP",
       "Sentence Transformers",
       "FAISS",
       "BM25",
-      "Qwen2.5-Coder",
+      "Gemini API",
       "Ollama",
-      "Pandas",
       "Pytest",
     ],
   },
@@ -395,15 +402,16 @@ export const PROJECTS: Project[] = [
     architecture: [
       "Cleaned 284,807 OpenML credit-card transactions to 283,726 deduplicated rows (0.1667% fraud) using a strict chronological 60/20/20 split (max(Time_train) < min(Time_val) < min(Time_test)).",
       "Enforced zero leakage (SimpleImputer, RobustScaler, and SMOTE inside imblearn.pipeline.Pipeline CV folds only), benchmarking Logistic Regression, Decision Tree, Random Forest, XGBoost, and Isolation Forest.",
-      "Tuned XGBoost achieved 0.7869 PR-AUC, 0.9763 ROC-AUC, and 0.8030 F1 (0.9138 precision, 0.8514 Recall @ 1% FPR) on the held-out test set; includes SHAP TreeExplainer, MLflow (9 logged runs + registered model v1), 4 FastAPI endpoints, and 16 passing Pytest tests.",
+      "Tuned XGBoost achieved 0.7869 PR-AUC, 0.9763 ROC-AUC, and 0.8030 F1 (0.9138 precision, 0.8514 Recall @ 1% FPR) on the held-out test set; includes SHAP TreeExplainer, MLflow (9 logged runs + registered model v1), DuckDB SQL cohort drift & KPI monitoring, 5 FastAPI endpoints (including /analytics/summary), and 20 passing Pytest tests.",
     ],
     verifiedMetrics: [
       "0.7869 PR-AUC · 0.9763 ROC-AUC",
-      "0.8030 F1 · 0.9138 precision",
-      "16 passing Pytest tests",
+      "DuckDB SQL cohort analytics",
+      "20 passing Pytest tests",
     ],
     stack: [
       "Python",
+      "DuckDB SQL",
       "Scikit-learn",
       "XGBoost",
       "Isolation Forest",
@@ -473,6 +481,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "FastAPI",
       "SQLAlchemy",
       "REST APIs",
+      "GraphQL",
       "Webhooks (HMAC)",
       "OAuth 2.0",
       "JWT",
@@ -483,6 +492,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     category: "Databases, Caching & Queues",
     items: [
       "PostgreSQL",
+      "DuckDB SQL",
       "MySQL",
       "Redis (Lua Locks, Rate Limiting, Async Queues, DLQ)",
       "MongoDB",
@@ -493,6 +503,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     category: "AI / ML & GenAI",
     items: [
       "PyTorch",
+      "LangGraph",
+      "MCP",
       "Scikit-learn",
       "XGBoost",
       "Isolation Forest",
@@ -513,6 +525,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     items: [
       "AWS (EC2, S3)",
       "Docker",
+      "Kubernetes",
+      "Prometheus",
       "Linux",
       "Git/GitHub",
       "CI/CD",
@@ -660,7 +674,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         title: "Verified Backend Testing",
-        description: "22 JUnit 5 / Mockito tests & Docker Compose",
+        description: "45 JUnit 5 / Mockito tests, Prometheus & K8s",
       },
     ],
     projectTrack: "backend",
@@ -685,7 +699,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "Cloud, DevOps & Testing",
-        items: ["AWS (EC2, S3)", "Docker", "Linux", "Git/GitHub", "CI/CD", "Unit Testing", "JUnit 5", "Mockito", "Postman"],
+        items: ["AWS (EC2, S3)", "Docker", "Kubernetes", "Prometheus", "Linux", "Git/GitHub", "CI/CD", "JUnit 5", "Mockito", "Postman"],
       },
       {
         category: "Frontend & Practices",
@@ -708,7 +722,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     navLabel: "FDE",
     metaTitle: "Akash K — Forward Deployed Engineer | FastAPI, Webhooks & Agentic Integrations",
     metaDescription:
-      "Forward Deployed & Integration Engineering portfolio of Akash K: IntegrationHub (82 Pytest), ConnectFlow Gemini tool calling (36 Pytest), and SupportOps Redis DLQ (26 Pytest).",
+      "Forward Deployed & Integration Engineering portfolio of Akash K: IntegrationHub (82 Pytest), ConnectFlow GraphQL/MCP/Gemini (41 Pytest), and SupportOps Redis DLQ (26 Pytest).",
     headline: "Forward Deployed Engineer · Production APIs, Webhooks & Agentic Workflows",
     tagline:
       "B.Tech CSE Undergraduate (2027 Batch) shipping OAuth 2.0 connector middleware, constant-time HMAC webhook verification, async Redis DLQ workers, and HITL-gated Gemini/OpenAI automations.",
@@ -727,7 +741,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         title: "Reliability & Recovery",
-        description: "Redis backoff + DLQ, runbooks & 144 Pytest tests",
+        description: "Redis backoff + DLQ, runbooks & 149 Pytest tests",
       },
     ],
     projectTrack: "fde",
@@ -740,7 +754,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     skills: [
       {
         category: "API & Integrations",
-        items: ["REST APIs", "Webhooks", "HMAC-SHA256", "OAuth 2.0", "JWT", "Fernet", "Idempotency"],
+        items: ["REST APIs", "GraphQL", "Webhooks", "HMAC-SHA256", "OAuth 2.0", "JWT", "Fernet", "Idempotency"],
       },
       {
         category: "Data & Queues",
@@ -748,7 +762,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "AI & Agentic Workflows",
-        items: ["Gemini API", "OpenAI API", "RAG", "Tool Calling", "Structured JSON", "HITL"],
+        items: ["Gemini API", "OpenAI API", "MCP", "RAG", "Tool Calling", "Structured JSON", "HITL"],
       },
       {
         category: "Languages & CS",
@@ -807,7 +821,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     skills: [
       {
         category: "Retrieval & GenAI",
-        items: ["PyTorch", "Sentence Transformers", "FAISS", "BM25", "Hybrid RAG", "MMR", "Ollama", "Gemini API"],
+        items: ["PyTorch", "LangGraph", "MCP", "Sentence Transformers", "FAISS", "BM25", "Hybrid RAG", "MMR", "Ollama", "Gemini API"],
       },
       {
         category: "Machine Learning & Evals",
@@ -823,7 +837,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "MLOps, Testing & Cloud",
-        items: ["FastAPI", "MLflow", "Pytest", "Docker", "AWS (EC2, S3)", "REST APIs", "Git/GitHub"],
+        items: ["FastAPI", "MLflow", "DuckDB SQL", "Pytest", "Docker", "AWS (EC2, S3)", "REST APIs", "Git/GitHub"],
       },
       {
         category: "Core CS & Math",
