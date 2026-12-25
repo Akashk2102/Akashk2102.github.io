@@ -467,97 +467,50 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const FEATURED_PROJECT_IDS = [
+  "velocityseat",
+  "integrationhub",
+  "supportops",
+  "p04-algorithmic-diversity",
+  "fraudguard",
+] as const;
+
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     category: "Languages",
-    items: [
-      "Java (Core & 21)",
-      "Python",
-      "C",
-      "C++",
-      "TypeScript",
-      "JavaScript",
-      "SQL",
-      "Bash",
-    ],
+    items: ["Java 21", "Python", "TypeScript", "SQL"],
   },
   {
     category: "Backend & APIs",
     items: [
-      "Spring Boot",
-      "Spring Security",
-      "JPA/Hibernate",
+      "Spring Boot 3",
       "FastAPI",
-      "SQLAlchemy",
-      "REST APIs",
-      "GraphQL",
-      "Webhooks (HMAC)",
-      "OAuth 2.0",
-      "JWT",
-      "OpenAPI",
-    ],
-  },
-  {
-    category: "Databases, Caching & Queues",
-    items: [
       "PostgreSQL",
-      "DuckDB SQL",
-      "MySQL",
-      "Redis (Lua Locks, Rate Limiting, Async Queues, DLQ)",
-      "MongoDB",
+      "Redis (Lua Locks & DLQ)",
       "Apache Kafka",
+      "OAuth 2.0 & HMAC",
     ],
   },
   {
-    category: "AI / ML & GenAI",
+    category: "AI / ML & Retrieval",
     items: [
       "PyTorch",
-      "LangGraph",
-      "MCP",
-      "Scikit-learn",
-      "XGBoost",
-      "Isolation Forest",
-      "Sentence Transformers",
-      "FAISS",
-      "RAG",
-      "MMR",
-      "SHAP",
-      "MLflow",
-      "OpenCV",
       "ONNX Runtime",
-      "Gemini API",
-      "Ollama",
+      "XGBoost & SHAP",
+      "FAISS & BM25 (RAG)",
+      "LangGraph & MCP",
+      "Gemini / OpenAI API",
     ],
   },
   {
-    category: "Cloud, Testing & DevOps",
+    category: "Cloud & Verification",
     items: [
       "AWS (EC2, S3)",
       "Docker",
       "Kubernetes",
       "Prometheus",
-      "Linux",
-      "Git/GitHub",
-      "CI/CD",
-      "JUnit 5",
-      "Mockito",
-      "Pytest",
+      "JUnit 5 & Pytest",
       "Playwright",
-      "Ruff",
-      "Postman",
-    ],
-  },
-  {
-    category: "Core CS",
-    items: [
-      "Data Structures & Algorithms",
-      "OOP",
-      "System Design",
-      "DBMS",
-      "Operating Systems",
-      "Computer Networks",
-      "SDLC",
-      "Agile/Scrum",
     ],
   },
 ];
@@ -665,11 +618,11 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsDescription:
       "9 repositories spanning concurrency-safe Java backends, OAuth/webhook integration middleware, and evaluated ML/RAG pipelines.",
     skillsDescription:
-      "Categorized by domain across backend systems, integration protocols, applied ML, and cloud infrastructure.",
+      "Noticeable, production-verified core technologies across distributed backends, integration APIs, and applied AI.",
     skills: SKILL_CATEGORIES,
     contactHeading: "Open to SWE, Backend, FDE & AI/ML Internships",
     contactDescription:
-      "Available for engineering internships and new-grad roles (2027 batch). Reach out directly via email or download a role-tailored resume.",
+      "Available for engineering internships and 2027 new-grad roles. Reach out directly via email or inspect my web resume.",
   },
   sde: {
     id: "sde",
@@ -706,37 +659,29 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsDescription:
       "3 full-stack Java/Spring Boot repositories focused on concurrency control, low-latency caching, idempotency, and ACID persistence.",
     skillsDescription:
-      "Core languages, backend frameworks, distributed data stores, frontend tooling, and automated testing.",
+      "Core languages, backend frameworks, concurrency stores, and automated verification.",
     skills: [
       {
-        category: "Programming Languages",
-        items: ["Java (Core & 21)", "Python", "C", "C++", "TypeScript", "JavaScript", "SQL"],
+        category: "Languages",
+        items: ["Java 21", "Python", "TypeScript", "SQL"],
       },
       {
-        category: "Backend & Security",
-        items: ["Spring Boot", "JPA/Hibernate", "REST APIs", "Microservices", "Spring Security", "JWT"],
+        category: "Backend & Concurrency",
+        items: ["Spring Boot 3", "Spring Security (JWT)", "JPA / Hibernate", "REST APIs", "Microservices"],
       },
       {
-        category: "Databases & Messaging",
-        items: ["PostgreSQL", "MySQL", "Redis", "MongoDB", "Apache Kafka", "Indexing", "Transactions"],
+        category: "Data & Messaging",
+        items: ["PostgreSQL", "Redis (Lua Locks & Rate Limiting)", "Apache Kafka", "React / Next.js"],
       },
       {
-        category: "Cloud, DevOps & Testing",
-        items: ["AWS (EC2, S3)", "Docker", "Kubernetes", "Prometheus", "Linux", "Git/GitHub", "CI/CD", "JUnit 5", "Mockito", "Playwright", "Postman"],
-      },
-      {
-        category: "Frontend & Practices",
-        items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS", "System Design", "Agile/Scrum"],
-      },
-      {
-        category: "Core CS",
-        items: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "SDLC"],
+        category: "Cloud & Testing",
+        items: ["AWS (EC2, S3)", "Docker", "Kubernetes", "Prometheus", "JUnit 5 & Mockito", "GitHub Actions"],
       },
     ],
     primaryResumeId: "sde",
     contactHeading: "Open to Software Development & Backend Engineering Roles",
     contactDescription:
-      "Available for SDE / Backend engineering internships and 2027 new-grad roles. Download my resume directly or reach out via email.",
+      "Available for SDE / Backend engineering internships and 2027 new-grad roles. Inspect my SDE web resume or reach out via email.",
   },
   fde: {
     id: "fde",
@@ -773,37 +718,29 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsDescription:
       "3 Python/FastAPI repositories built for secure third-party integrations, reliable async job delivery, and human-in-the-loop AI workflows.",
     skillsDescription:
-      "API integration protocols, webhook security, async queues, agentic workflows, and partner engineering.",
+      "API integration protocols, webhook verification, async queues, and agentic workflows.",
     skills: [
       {
-        category: "API & Integrations",
-        items: ["REST APIs", "GraphQL", "Webhooks", "HMAC-SHA256", "OAuth 2.0", "JWT", "Fernet", "Idempotency"],
+        category: "Languages & Frameworks",
+        items: ["Python", "FastAPI", "Java 21 (Spring Boot)", "TypeScript", "SQL"],
       },
       {
-        category: "Data & Queues",
-        items: ["PostgreSQL", "SQLAlchemy", "Redis (Rate Limits, DLQ)", "Apache Kafka", "Pydantic", "ETL"],
+        category: "APIs & Auth Security",
+        items: ["REST & GraphQL", "OAuth 2.0", "HMAC-SHA256 Webhooks", "Fernet KMS", "Idempotency"],
       },
       {
-        category: "AI & Agentic Workflows",
-        items: ["Gemini API", "OpenAI API", "MCP", "RAG", "Tool Calling", "Structured JSON", "HITL"],
+        category: "Queues & Agentic AI",
+        items: ["PostgreSQL & SQLAlchemy", "Redis (Async Workers & DLQ)", "Gemini / OpenAI API", "MCP & Tool Calling", "HITL Guards"],
       },
       {
-        category: "Languages & CS",
-        items: ["Python (FastAPI)", "Java (Spring Boot)", "TypeScript", "SQL", "Bash", "DSA", "OOP"],
-      },
-      {
-        category: "Cloud, Testing & Docs",
-        items: ["AWS (EC2, S3)", "Docker", "Linux", "Pytest", "Playwright", "Ruff", "cURL", "Postman", "OpenAPI", "Alembic"],
-      },
-      {
-        category: "Forward Deployed Skills",
-        items: ["Client Troubleshooting", "RCA", "Partner Runbooks", "RBAC", "Agile/Scrum"],
+        category: "Cloud & Verification",
+        items: ["AWS (EC2, S3)", "Docker", "Pytest", "Playwright", "OpenAPI"],
       },
     ],
     primaryResumeId: "fde",
     contactHeading: "Open to Forward Deployed & Integration Engineering Roles",
     contactDescription:
-      "Available for FDE, Integrations, and AI Backend internships and 2027 new-grad roles. Download my resume directly or reach out via email.",
+      "Available for FDE, Integrations, and AI Backend internships and 2027 new-grad roles. Inspect my FDE web resume or reach out via email.",
   },
   aiml: {
     id: "aiml",
@@ -843,34 +780,26 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       "Retrieval evaluation, tabular ML, PyTorch computer vision, ONNX serving, and MLOps tooling.",
     skills: [
       {
-        category: "Retrieval & GenAI",
-        items: ["PyTorch", "LangGraph", "MCP", "Sentence Transformers", "FAISS", "BM25", "Hybrid RAG", "MMR", "Ollama", "Gemini API"],
+        category: "Languages & Serving",
+        items: ["Python", "FastAPI", "SQL", "DuckDB", "Pytest"],
       },
       {
-        category: "Machine Learning & Evals",
-        items: ["Scikit-learn", "XGBoost", "Random Forest", "Isolation Forest", "SMOTE", "SHAP", "Recall@K / MRR / nDCG@K"],
+        category: "Retrieval & Agentic AI",
+        items: ["FAISS & BM25 (Hybrid RAG)", "Sentence Transformers", "MMR Re-Ranking", "LangGraph & MCP", "Gemini API"],
       },
       {
-        category: "Computer Vision & Serving",
-        items: ["OpenCV", "Haar Cascade", "CLAHE", "CNNs", "ResNet-18", "ONNX Runtime"],
+        category: "ML, Vision & Inference",
+        items: ["PyTorch", "ONNX Runtime", "XGBoost & Scikit-learn", "Isolation Forest", "ResNet-18 & OpenCV", "SHAP"],
       },
       {
-        category: "Languages & Data",
-        items: ["Python", "SQL", "C++", "NumPy", "Pandas", "SciPy", "Matplotlib", "Seaborn", "Jupyter"],
-      },
-      {
-        category: "MLOps, Testing & Cloud",
-        items: ["FastAPI", "MLflow", "DuckDB SQL", "Pytest", "Docker", "AWS (EC2, S3)", "REST APIs", "Git/GitHub"],
-      },
-      {
-        category: "Core CS & Math",
-        items: ["Data Structures & Algorithms", "Probability", "Statistics", "Linear Algebra", "DBMS"],
+        category: "MLOps & Cloud",
+        items: ["MLflow", "Docker", "AWS (EC2, S3)", "Evaluation (Recall@K / nDCG@K)"],
       },
     ],
     primaryResumeId: "aiml",
     contactHeading: "Open to AI / ML & Applied GenAI Engineering Roles",
     contactDescription:
-      "Available for AI/ML and GenAI engineering internships and 2027 new-grad roles. Download my resume directly or reach out via email.",
+      "Available for AI/ML and GenAI engineering internships and 2027 new-grad roles. Inspect my AI/ML web resume or reach out via email.",
   },
 };
 

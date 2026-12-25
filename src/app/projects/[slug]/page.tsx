@@ -93,10 +93,17 @@ export default async function ProjectCaseStudyPage({
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
               <Link
-                href="/resume/"
+                href={
+                  project.track === "backend"
+                    ? "/p1/resume/"
+                    : project.track === "fde"
+                    ? "/p2/resume/"
+                    : "/p3/resume/"
+                }
                 className="inline-flex h-11 items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-5 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <span>Role Resumes</span>
+                <span>Track Resume</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>

@@ -9,7 +9,6 @@ import {
   OPEN_SOURCE,
   PROFILE,
   PROJECTS,
-  RESUME_TRACKS,
   SKILL_CATEGORIES,
 } from "@/data/portfolio";
 import { useTerminal } from "@/lib/terminal-context";
@@ -191,11 +190,11 @@ export function TerminalModal() {
 
       if (cmd === "resumes") {
         appendLines([
-          { kind: "accent", text: "ROLE-TAILORED PDF TRACKS (run 'open resume' for full page):" },
-          ...RESUME_TRACKS.map((r) => ({
-            kind: "output" as const,
-            text: `  ${r.id.toUpperCase().padEnd(5)} -> ${r.href} (${r.label})`,
-          })),
+          { kind: "accent", text: "WEB RESUMES (in browser — run 'open resume' or 'open p1/resume'):" },
+          { kind: "output", text: "  COMBINED  -> /resume/     (Flagship projects & combined core stack)" },
+          { kind: "output", text: "  SDE       -> /p1/resume/  (Distributed Java/Spring Boot & ACID)" },
+          { kind: "output", text: "  FDE       -> /p2/resume/  (FastAPI, OAuth 2.0, HMAC & HITL)" },
+          { kind: "output", text: "  AI / ML   -> /p3/resume/  (Hybrid RAG, XGBoost & ONNX)" },
         ]);
         return;
       }
@@ -230,6 +229,11 @@ export function TerminalModal() {
         if (arg === "projects") {
           closeTerminal();
           router.push("/projects/");
+          return;
+        }
+        if (arg === "p1/resume" || arg === "p2/resume" || arg === "p3/resume") {
+          closeTerminal();
+          router.push(`/${arg}/`);
           return;
         }
         if (arg === "p1" || arg === "p2" || arg === "p3") {

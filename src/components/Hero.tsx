@@ -7,12 +7,10 @@ import {
   EDUCATION,
   PROFILE,
   getPersonaConfig,
-  getPrimaryResumeForPersona,
   type PortfolioPersonaKey,
 } from "@/data/portfolio";
 import { useTerminal } from "@/lib/terminal-context";
 import { CopyEmailButton } from "./CopyEmailButton";
-import { ResumeMenu } from "./ResumeMenu";
 import { DitherCanvas } from "./visuals/DitherCanvas";
 
 const INDEX_LINKS = [
@@ -28,10 +26,18 @@ interface HeroProps {
 
 export function Hero({ persona = "all" }: HeroProps) {
   const config = getPersonaConfig(persona);
-  const primaryResume = getPrimaryResumeForPersona(persona);
   const btech = EDUCATION[0];
   const { openTerminal } = useTerminal();
   const [istTime, setIstTime] = useState("--:--:-- IST");
+
+  const resumeHref =
+    persona === "all"
+      ? "/resume/"
+      : persona === "sde"
+      ? "/p1/resume/"
+      : persona === "fde"
+      ? "/p2/resume/"
+      : "/p3/resume/";
 
   useEffect(() => {
     const updateClock = () => {
@@ -164,18 +170,13 @@ export function Hero({ persona = "all" }: HeroProps) {
                   <ArrowDown className="h-3.5 w-3.5" />
                 </a>
 
-                {primaryResume ? (
-                  <a
-                    href={primaryResume.href}
-                    download={primaryResume.filename}
-                    className="inline-flex h-11 items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-4 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    <span>Resume PDF</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                ) : (
-                  <ResumeMenu activeTrackId={config.primaryResumeId} />
-                )}
+                <Link
+                  href={resumeHref}
+                  className="inline-flex h-11 items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-4 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  <span>View Resume</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
 
                 <CopyEmailButton variant="pill" />
               </div>

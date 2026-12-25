@@ -4,20 +4,13 @@ import { useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import {
+  FEATURED_PROJECT_IDS,
   PROJECTS,
   getPersonaConfig,
   type PortfolioPersonaKey,
   type Project,
 } from "@/data/portfolio";
 import { ProjectCover } from "./visuals/ProjectCover";
-
-const FEATURED_IDS = [
-  "velocityseat",
-  "integrationhub",
-  "supportops",
-  "p04-algorithmic-diversity",
-  "fraudguard",
-];
 
 interface ProjectsSectionProps {
   persona?: PortfolioPersonaKey;
@@ -29,7 +22,7 @@ export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
 
   const featuredProjects: Project[] =
     persona === "all"
-      ? FEATURED_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(
+      ? FEATURED_PROJECT_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(
           (p): p is Project => p !== undefined
         )
       : PROJECTS.filter((p) => p.track === config.projectTrack);

@@ -57,7 +57,8 @@ export function Navbar({ persona = "all" }: NavbarProps) {
   }, [isHomeRoute]);
 
   const resolveHash = (id: string) => `${basePrefix || ""}/#${id}`;
-  const isResumeActive = pathname?.startsWith("/resume");
+  const resumeHref = basePrefix ? `${basePrefix}/resume/` : "/resume/";
+  const isResumeActive = pathname?.endsWith("/resume") || pathname?.endsWith("/resume/");
   const isProjectsRoute = pathname?.startsWith("/projects");
 
   return (
@@ -158,10 +159,10 @@ export function Navbar({ persona = "all" }: NavbarProps) {
           })}
         </ul>
 
-        {/* Right Resume CTA (matches cysecprp.github.io plain mono link -> /resume) */}
+        {/* Right Resume CTA (matches cysecprp.github.io plain mono link -> web resume) */}
         <div className="flex items-center justify-self-end gap-4">
           <Link
-            href="/resume/"
+            href={resumeHref}
             aria-current={isResumeActive ? "page" : undefined}
             className={`hidden items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] transition-colors lg:inline-flex ${
               isResumeActive
@@ -219,7 +220,7 @@ export function Navbar({ persona = "all" }: NavbarProps) {
             ))}
             <li>
               <Link
-                href="/resume/"
+                href={resumeHref}
                 onClick={() => setMenuOpen(false)}
                 className="flex items-baseline gap-4 py-4 font-display text-4xl uppercase text-[var(--accent)]"
               >

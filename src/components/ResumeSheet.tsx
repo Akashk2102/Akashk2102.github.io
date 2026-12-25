@@ -1,105 +1,72 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Download, Printer } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 import {
   CERTIFICATIONS,
   EDUCATION,
+  FEATURED_PROJECT_IDS,
   OPEN_SOURCE,
   PROFILE,
   PROJECTS,
-  RESUME_TRACKS,
   getPersonaConfig,
   type PortfolioPersonaKey,
+  type Project,
 } from "@/data/portfolio";
 
-const TRACK_OPTIONS: { id: PortfolioPersonaKey; label: string }[] = [
-  { id: "sde", label: "SDE" },
-  { id: "fde", label: "FDE" },
-  { id: "aiml", label: "AI / ML" },
-  { id: "all", label: "ALL" },
-];
+interface ResumeSheetProps {
+  persona?: PortfolioPersonaKey;
+}
 
-export function ResumeSheet() {
-  const [track, setTrack] = useState<PortfolioPersonaKey>("sde");
-  const config = getPersonaConfig(track);
+export function ResumeSheet({ persona = "all" }: ResumeSheetProps) {
+  const config = getPersonaConfig(persona);
   const btech = EDUCATION[0];
   const pu = EDUCATION[1];
 
-  const activePdf =
-    track === "all"
-      ? RESUME_TRACKS[0]
-      : RESUME_TRACKS.find((t) => t.id === track) ?? RESUME_TRACKS[0];
+  const backHref =
+    persona === "all"
+      ? "/"
+      : persona === "sde"
+      ? "/p1/"
+      : persona === "fde"
+      ? "/p2/"
+      : "/p3/";
 
-  const sheetProjects =
-    track === "all"
-      ? PROJECTS
+  // Main portfolio shows the combined resume with flagship best projects;
+  // each persona route (/p1, /p2, /p3) renders only its track's projects.
+  const sheetProjects: Project[] =
+    persona === "all"
+      ? FEATURED_PROJECT_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(
+          (p): p is Project => p !== undefined
+        )
       : PROJECTS.filter((p) => p.track === config.projectTrack);
 
   return (
     <div className="mx-auto max-w-[960px] px-4 pb-24 pt-10 sm:px-8 print:max-w-none print:p-0">
-      {/* Toolbar (hidden on print) */}
+      {/* Toolbar: Back + Print only (no PDF download button) */}
       <div
         data-no-print="true"
         className="mb-7 flex flex-wrap items-center justify-between gap-3 print:hidden"
       >
         <Link
-          href="/"
+          href={backHref}
           className="inline-flex h-10 items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-4 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to website</span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div
-            role="tablist"
-            aria-label="Select tailored resume track"
-            className="flex border border-[var(--line-strong)] bg-[var(--ink)] p-0.5"
-          >
-            {TRACK_OPTIONS.map((opt) => {
-              const active = track === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setTrack(opt.id)}
-                  className={`px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors ${
-                    active
-                      ? "bg-[var(--accent)] font-semibold text-[var(--ink)]"
-                      : "text-[var(--paper-60)] hover:text-[var(--paper)]"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex h-10 items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-4 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Print</span>
-          </button>
-
-          <a
-            href={activePdf.href}
-            download={activePdf.filename}
-            className="inline-flex h-10 items-center gap-2 bg-[var(--paper)] px-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink)] transition-colors hover:bg-[var(--accent)]"
-          >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Download PDF</span>
-          </a>
-        </div>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="inline-flex h-10 items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-4 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Print</span>
+        </button>
       </div>
 
-      {/* Centered Dark-Mode A4 Sheet mirroring cysecprp.github.io/resume */}
+      {/* Centered Dark-Mode A4 Sheet */}
       <article className="grid gap-9 border border-[var(--line-strong)] bg-[var(--stage)] p-7 text-[var(--paper-80)] sm:p-14 print:border-0 print:bg-white print:p-0 print:text-black">
         {/* Document Header */}
         <header className="grid gap-3 border-b border-[var(--line-strong)] pb-7 print:border-black/25">
@@ -188,7 +155,7 @@ export function ResumeSheet() {
           ))}
         </section>
 
-        {/* Projects */}
+        {/* Flagship / Track Projects */}
         <section className="grid gap-5">
           <h2 className="border-b border-[var(--line)] pb-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--paper)] print:border-black/20 print:text-black">
             Selected Projects
@@ -202,7 +169,7 @@ export function ResumeSheet() {
                 </p>
               </div>
               <p className="font-mono text-xs text-[var(--paper-60)] print:text-black/70">
-                {project.stack.slice(0, 6).join(" · ")}
+                {project.stack.slice(0, 5).join(" · ")}
               </p>
               <p className="text-sm leading-relaxed">
                 {project.summary} {project.architecture[0]}
@@ -211,7 +178,7 @@ export function ResumeSheet() {
           ))}
         </section>
 
-        {/* Technical Skills */}
+        {/* Concise Technical Skills */}
         <section className="grid gap-3">
           <h2 className="border-b border-[var(--line)] pb-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--paper)] print:border-black/20 print:text-black">
             Technical Skills

@@ -92,7 +92,7 @@ export function SkillsMatrix({ persona = "all" }: SkillsMatrixProps) {
 
         <div
           onPointerMove={handlePointerMove}
-          className="spotlight-grid mt-4 grid grid-cols-1 gap-[1px] border border-[var(--line)] md:grid-cols-2 lg:grid-cols-3"
+          className="spotlight-grid mt-4 grid grid-cols-1 gap-[1px] border border-[var(--line)] md:grid-cols-2 lg:grid-cols-4"
         >
           {categories.map((group, index) => (
             <div

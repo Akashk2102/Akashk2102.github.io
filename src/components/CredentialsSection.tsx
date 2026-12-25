@@ -10,7 +10,7 @@ const LAB_SHORTCUTS = [
   { name: "cat projects/velocityseat", tag: "Redis Lua Locks · PostgreSQL ACID · Kafka", command: "cat projects/velocityseat" },
   { name: "cat projects/supportops", tag: "OpenAI/Gemini RAG · HITL Queue · 26 Tests", command: "cat projects/supportops" },
   { name: "cat certs.txt", tag: "AWS Cloud Architecting & Foundations · Infosys", command: "cat certs.txt" },
-  { name: "resumes", tag: "SDE · FDE · AI/ML Tailored PDF Tracks", command: "resumes" },
+  { name: "resumes", tag: "Combined · SDE · FDE · AI/ML Web Resumes", command: "resumes" },
 ];
 
 export function CredentialsSection() {

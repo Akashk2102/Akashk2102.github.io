@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import {
+  FEATURED_PROJECT_IDS,
   PROFILE,
   PROJECTS,
-  RESUME_TRACKS,
   getPersonaConfig,
-  getPrimaryResumeForPersona,
   type PortfolioPersonaKey,
 } from "@/data/portfolio";
 import { useTerminal } from "@/lib/terminal-context";
@@ -20,9 +19,20 @@ interface ContactFooterProps {
 
 export function ContactFooter({ persona = "all" }: ContactFooterProps) {
   const config = getPersonaConfig(persona);
-  const primaryResume = getPrimaryResumeForPersona(persona);
-  const visibleResumes = primaryResume ? [primaryResume] : RESUME_TRACKS;
   const { openTerminal } = useTerminal();
+
+  const resumeHref =
+    persona === "all"
+      ? "/resume/"
+      : persona === "sde"
+      ? "/p1/resume/"
+      : persona === "fde"
+      ? "/p2/resume/"
+      : "/p3/resume/";
+
+  const footerProjects = FEATURED_PROJECT_IDS.map((id) =>
+    PROJECTS.find((p) => p.id === id)
+  ).filter((p): p is NonNullable<typeof p> => p !== undefined);
 
   return (
     <>
@@ -95,36 +105,33 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
               </div>
             </div>
 
-            {/* Role-Tailored Resume Cards */}
-            <div className="border border-[var(--line-strong)] bg-[var(--stage)] p-5 lg:col-span-6">
+            {/* Browser Web Resume Box (no download button) */}
+            <div className="border border-[var(--line-strong)] bg-[var(--stage)] p-6 lg:col-span-6">
               <div className="flex items-center justify-between border-b border-[var(--line)] pb-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper-60)]">
-                <span>
-                  {primaryResume ? "Download Tailored Resume (PDF)" : "Download Role-Tailored Resumes"}
-                </span>
-                <Link href="/resume/" className="text-[var(--accent)] hover:underline">
-                  /resume ↗
-                </Link>
+                <span>Web Resume // In Browser</span>
+                <span className="text-[var(--accent)]">{config.badgeLabel}</span>
               </div>
-              <div className="mt-3 space-y-2">
-                {visibleResumes.map((track) => (
-                  <a
-                    key={track.id}
-                    href={track.href}
-                    download={track.filename}
-                    className="group flex items-center justify-between gap-3 border border-[var(--line)] bg-[var(--ink)] px-3.5 py-3 transition-colors hover:border-[var(--accent)]"
-                  >
-                    <div className="min-w-0">
-                      <div className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--paper)] group-hover:text-[var(--accent)]">
-                        {primaryResume ? "Resume — Akash K (PDF)" : track.label}
-                      </div>
-                      <p className="mt-0.5 text-xs text-[var(--paper-60)]">{track.description}</p>
-                    </div>
-                    <Download
-                      className="h-4 w-4 shrink-0 text-[var(--paper-40)] transition-colors group-hover:text-[var(--accent)]"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ))}
+              <p className="mt-4 text-sm leading-relaxed text-[var(--paper-80)]">
+                {persona === "all"
+                  ? "View the combined web resume showcasing flagship projects across Distributed Systems, Integrations, and Applied AI — printable straight from your browser."
+                  : `View the dedicated ${config.navLabel} web resume inside the browser, curated specifically for this engineering track.`}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <Link
+                  href={resumeHref}
+                  className="inline-flex h-11 items-center gap-2 bg-[var(--paper)] px-5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)] transition-colors hover:bg-[var(--accent)]"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  <span>View Resume</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/projects/"
+                  className="inline-flex h-11 items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-4 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  <span>All Projects ({String(PROJECTS.length).padStart(2, "0")})</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
@@ -153,7 +160,7 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
                 01 // Systems
               </p>
               <ul className="mt-3 space-y-1.5 font-mono text-xs text-[var(--paper-80)]">
-                {PROJECTS.slice(0, 5).map((p) => (
+                {footerProjects.map((p) => (
                   <li key={p.id}>
                     <Link
                       href={`/projects/${p.id}/`}
@@ -216,29 +223,29 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
               </ul>
             </nav>
 
-            <nav aria-label="Personas and Resumes">
+            <nav aria-label="Resumes and Tracks">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
-                03 // Views &amp; Resumes
+                03 // Resume &amp; Views
               </p>
               <ul className="mt-3 space-y-1.5 font-mono text-xs text-[var(--paper-80)]">
                 <li>
-                  <Link href="/resume/" className="hover:text-[var(--accent)]">
-                    Resume Hub (/resume)
+                  <Link href={resumeHref} className="hover:text-[var(--accent)]">
+                    View Web Resume
                   </Link>
                 </li>
                 <li>
                   <Link href="/p1/" className="hover:text-[var(--accent)]">
-                    SDE Persona (/p1)
+                    SDE Track (/p1)
                   </Link>
                 </li>
                 <li>
                   <Link href="/p2/" className="hover:text-[var(--accent)]">
-                    FDE Persona (/p2)
+                    FDE Track (/p2)
                   </Link>
                 </li>
                 <li>
                   <Link href="/p3/" className="hover:text-[var(--accent)]">
-                    AI/ML Persona (/p3)
+                    AI/ML Track (/p3)
                   </Link>
                 </li>
               </ul>
