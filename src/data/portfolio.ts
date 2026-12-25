@@ -78,6 +78,15 @@ export interface CertificationItem {
   url?: string;
 }
 
+export interface OpenSourceItem {
+  repo: string;
+  title: string;
+  summary: string;
+  status: string;
+  prUrl: string;
+  issueUrl?: string;
+}
+
 export const PROFILE = {
   name: "Akash K",
   headline: "Software Engineer · Distributed Systems, API Integrations & Applied AI",
@@ -533,6 +542,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "JUnit 5",
       "Mockito",
       "Pytest",
+      "Playwright",
       "Ruff",
       "Postman",
     ],
@@ -583,13 +593,26 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     title: "Agile Scrum in Practice",
-    issuer: "Verified Credential",
+    issuer: "Infosys Springboard",
+    date: "Apr 2026",
     url: "https://drive.google.com/file/d/1nJVuB26m4GPvieGS23xAV8hp00zHsitB/view?usp=sharing",
   },
   {
     title: "Network Fundamentals",
     issuer: "Infosys Springboard",
     date: "Oct 2025",
+  },
+];
+
+export const OPEN_SOURCE: OpenSourceItem[] = [
+  {
+    repo: "tensorpass/aiconnect",
+    title: "TensorPass AI Connect — PR #700 & Issue #704",
+    summary:
+      "Fixed failed pre-tool turn omission and retry UX in ChatView.tsx with unit and Playwright E2E coverage (Issue #476), and filed a standalone Node.js reproduction for McpToolSource listTools failures (Issue #704).",
+    status: "PR #700 Open · Issue #704 Backlog",
+    prUrl: "https://github.com/tensorpass/aiconnect/pull/700",
+    issueUrl: "https://github.com/tensorpass/aiconnect/issues/704",
   },
 ];
 
@@ -699,7 +722,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "Cloud, DevOps & Testing",
-        items: ["AWS (EC2, S3)", "Docker", "Kubernetes", "Prometheus", "Linux", "Git/GitHub", "CI/CD", "JUnit 5", "Mockito", "Postman"],
+        items: ["AWS (EC2, S3)", "Docker", "Kubernetes", "Prometheus", "Linux", "Git/GitHub", "CI/CD", "JUnit 5", "Mockito", "Playwright", "Postman"],
       },
       {
         category: "Frontend & Practices",
@@ -770,7 +793,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "Cloud, Testing & Docs",
-        items: ["AWS (EC2, S3)", "Docker", "Linux", "Pytest", "Ruff", "cURL", "Postman", "OpenAPI", "Alembic"],
+        items: ["AWS (EC2, S3)", "Docker", "Linux", "Pytest", "Playwright", "Ruff", "cURL", "Postman", "OpenAPI", "Alembic"],
       },
       {
         category: "Forward Deployed Skills",

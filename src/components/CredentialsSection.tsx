@@ -1,5 +1,5 @@
-import { ArrowUpRight, Award, GraduationCap } from "lucide-react";
-import { CERTIFICATIONS, EDUCATION } from "@/data/portfolio";
+import { ArrowUpRight, Award, GitPullRequest, GraduationCap } from "lucide-react";
+import { CERTIFICATIONS, EDUCATION, OPEN_SOURCE } from "@/data/portfolio";
 
 export function CredentialsSection() {
   return (
@@ -85,6 +85,66 @@ export function CredentialsSection() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Open-Source Contributions */}
+        <div className="mt-10">
+          <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+            <GitPullRequest className="h-4 w-4" aria-hidden="true" />
+            <span>Open Source</span>
+          </div>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+            External Contributions
+          </h2>
+
+          <div className="mt-6 space-y-4">
+            {OPEN_SOURCE.map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center"
+              >
+                <div className="max-w-3xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-medium text-[var(--accent)]">
+                      {item.repo}
+                    </span>
+                    <span className="rounded-md border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--accent)]">
+                      {item.status}
+                    </span>
+                  </div>
+                  <h3 className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <a
+                    href={item.prUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+                  >
+                    <span>View PR</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  {item.issueUrl && (
+                    <a
+                      href={item.issueUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+                    >
+                      <span>View Issue</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
