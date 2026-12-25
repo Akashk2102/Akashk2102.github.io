@@ -1,49 +1,43 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
+type AccentMode = "emerald" | "cyan";
+
 function subscribe(callback: () => void) {
-  const observer = new MutationObserver(callback);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-  return () => observer.disconnect();
+  window.addEventListener("accent-change", callback);
+  return () => window.removeEventListener("accent-change", callback);
 }
 
-function getSnapshot() {
-  return document.documentElement.classList.contains("dark");
+function getSnapshot(): AccentMode {
+  if (typeof document === "undefined") return "emerald";
+  return document.documentElement.dataset.accent === "cyan" ? "cyan" : "emerald";
 }
 
-function getServerSnapshot() {
-  return true;
+function getServerSnapshot(): AccentMode {
+  return "emerald";
 }
 
 export function ThemeToggle() {
-  const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const accent = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.remove("dark");
-      localStorage.setItem("portfolio-theme", "light");
-    } else {
-      root.classList.add("dark");
-      localStorage.setItem("portfolio-theme", "dark");
-    }
+  const toggleAccent = () => {
+    const next: AccentMode = accent === "emerald" ? "cyan" : "emerald";
+    document.documentElement.dataset.accent = next;
+    window.localStorage.setItem("portfolio-accent", next);
+    window.dispatchEvent(new Event("accent-change"));
   };
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      title={isDark ? "Light mode" : "Dark mode"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+      onClick={toggleAccent}
+      aria-label={`Switch phosphor accent color (currently ${accent})`}
+      title="Toggle phosphor accent (#3dff8f / #38bdf8)"
+      className="inline-flex h-9 items-center gap-2 border border-[var(--line)] bg-[var(--ink)] px-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--paper-80)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
     >
-      <Sun className="hidden h-4 w-4 dark:block" aria-hidden="true" />
-      <Moon className="block h-4 w-4 dark:hidden" aria-hidden="true" />
+      <span className="h-2 w-2 bg-[var(--accent)]" aria-hidden="true" />
+      <span className="hidden sm:inline">{accent === "emerald" ? "SYS" : "CYA"}</span>
     </button>
   );
 }

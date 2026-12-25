@@ -3,68 +3,242 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-wordmark: var(--font-unbounded), "Arial Black", sans-serif;
 }
 
 :root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --accent: #0f766e;
-  --accent-hover: #0d9488;
-  --accent-soft: rgba(15, 118, 110, 0.08);
-  --accent-border: rgba(15, 118, 110, 0.24);
-  --grid-line: rgba(15, 23, 42, 0.035);
+  --ink: #050505;
+  --stage: #0b0b0b;
+  --panel: #111111;
+  --paper: #f2f2ee;
+  --paper-80: rgba(242, 242, 238, 0.8);
+  --paper-60: rgba(242, 242, 238, 0.6);
+  --paper-40: rgba(242, 242, 238, 0.42);
+  --line: rgba(242, 242, 238, 0.12);
+  --line-strong: rgba(242, 242, 238, 0.28);
+  --accent: #3dff8f;
+  --accent-rgb: 61, 255, 143;
+  --accent-soft: rgba(var(--accent-rgb), 0.13);
+  --accent-border: rgba(var(--accent-rgb), 0.35);
+
+  /* Compatibility aliases for shared UI components */
+  --bg: var(--ink);
+  --surface: var(--panel);
+  --surface-subtle: var(--stage);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --text-primary: var(--paper);
+  --text-secondary: var(--paper-80);
+  --text-muted: var(--paper-60);
+
+  --frame: 8px;
+  --gutter: clamp(18px, 2.8vw, 44px);
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --h1: clamp(50px, 6.2vw, 108px);
+  --h2: clamp(50px, 7.2vw, 124px);
+  --h3: clamp(36px, 4.2vw, 68px);
+
+  color-scheme: dark;
 }
 
-.dark {
-  --bg: #0b0f17;
-  --surface: #111827;
-  --surface-subtle: #161f30;
-  --border: #1e293b;
-  --border-strong: #334155;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent: #2dd4bf;
-  --accent-hover: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.1);
-  --accent-border: rgba(45, 212, 191, 0.25);
-  --grid-line: rgba(148, 163, 184, 0.045);
+:root[data-accent="cyan"] {
+  --accent: #38bdf8;
+  --accent-rgb: 56, 189, 248;
+  --accent-soft: rgba(56, 189, 248, 0.13);
+  --accent-border: rgba(56, 189, 248, 0.35);
 }
 
 html {
+  background: var(--ink);
   scroll-behavior: smooth;
   color-scheme: dark;
 }
 
-html:not(.dark) {
-  color-scheme: light;
-}
-
 body {
-  background-color: var(--bg);
-  color: var(--text-primary);
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.bg-engineering-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 40px 40px;
 }
 
 ::selection {
-  background-color: var(--accent-soft);
-  color: var(--text-primary);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Signature outer viewport frame */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: 70;
+}
+
+body::before {
+  inset: 0;
+  border: var(--frame) solid var(--ink);
+}
+
+body::after {
+  inset: var(--frame);
+  border: 1px solid var(--line);
+}
+
+/* Subtle CRT scanlines */
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.wordmark-text {
+  font-family: var(--font-wordmark);
+  text-transform: uppercase;
+}
+
+.hero-dots {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(242, 242, 238, 0.14) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(
+    ellipse 72% 66% at 68% 46%,
+    #000 18%,
+    transparent 76%
+  );
+}
+
+/* Cursor-reactive hairline spotlight grid */
+.spotlight-grid {
+  position: relative;
+  background: var(--line);
+}
+
+.spotlight-grid::before,
+.spotlight-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.spotlight-grid::before {
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(var(--accent-rgb), 0.72),
+    transparent 70%
+  );
+}
+
+.spotlight-grid::after {
+  z-index: 2;
+  background: radial-gradient(
+    540px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(var(--accent-rgb), 0.065),
+    transparent 45%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-grid:hover::before,
+  .spotlight-grid:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Dual-track marquee keyframes */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 42s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 46s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-ring {
+  70% {
+    box-shadow: 0 0 0 9px rgba(var(--accent-rgb), 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0);
+  }
+}
+
+.animate-pulse-ring {
+  box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6);
+  animation: pulse-ring 2s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

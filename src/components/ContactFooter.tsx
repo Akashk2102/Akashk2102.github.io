@@ -1,12 +1,18 @@
+"use client";
+
+import Link from "next/link";
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import {
   PROFILE,
+  PROJECTS,
   RESUME_TRACKS,
   getPersonaConfig,
   getPrimaryResumeForPersona,
   type PortfolioPersonaKey,
 } from "@/data/portfolio";
+import { useTerminal } from "@/lib/terminal-context";
 import { CopyEmailButton } from "./CopyEmailButton";
+import { DitherCanvas } from "./visuals/DitherCanvas";
 
 interface ContactFooterProps {
   persona?: PortfolioPersonaKey;
@@ -16,102 +22,234 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
   const config = getPersonaConfig(persona);
   const primaryResume = getPrimaryResumeForPersona(persona);
   const visibleResumes = primaryResume ? [primaryResume] : RESUME_TRACKS;
+  const { openTerminal } = useTerminal();
 
   return (
     <>
-      <section id="contact" className="py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10">
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                  Get in Touch
-                </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                  {config.contactHeading}
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
-                  {config.contactDescription}
-                </p>
+      <section
+        id="contact"
+        className="relative overflow-hidden border-b border-[var(--line)] bg-[var(--ink)] py-20 sm:py-24"
+      >
+        {/* Subtle Horizon Dither Canvas Backdrop */}
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 opacity-40"
+          aria-hidden="true"
+        >
+          <DitherCanvas variant="ridges" cellSize={6} interactive={false} />
+        </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex h-11 items-center gap-2 rounded-lg bg-[var(--text-primary)] px-5 text-sm font-medium text-[var(--bg)] transition-opacity hover:opacity-90"
-                  >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>{PROFILE.email}</span>
-                  </a>
+        <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-11">
+          <p className="mono-label text-[var(--accent)]">[ 04 / 04 ] · CONTACT</p>
+          <h2 className="display-heading mt-4 text-[clamp(44px,6vw,92px)] text-[var(--paper)]">
+            {config.contactHeading}
+          </h2>
 
-                  <CopyEmailButton variant="pill" />
+          {/* Oversized Direct Email Link */}
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="group mt-6 inline-flex max-w-full flex-wrap items-center gap-3 border-b border-[var(--line-strong)] pb-3 font-mono text-xl text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] sm:text-3xl"
+          >
+            <span className="break-all">{PROFILE.email}</span>
+            <ArrowUpRight className="h-6 w-6 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
 
-                  <a
-                    href={PROFILE.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                  >
-                    <Linkedin className="h-4 w-4" aria-hidden="true" />
-                    <span>LinkedIn</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Direct Channels */}
+            <div className="space-y-6 lg:col-span-6">
+              <p className="max-w-xl text-sm leading-relaxed text-[var(--paper-80)]">
+                {config.contactDescription}
+              </p>
 
-                  <a
-                    href={PROFILE.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                  >
-                    <Github className="h-4 w-4" aria-hidden="true" />
-                    <span>GitHub</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="inline-flex h-11 items-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)] transition-opacity hover:opacity-90"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>Send Email</span>
+                </a>
+
+                <CopyEmailButton variant="pill" />
+
+                <a
+                  href={PROFILE.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-1.5 border border-[var(--line-strong)] bg-[var(--ink)] px-4 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-1.5 border border-[var(--line-strong)] bg-[var(--ink)] px-4 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
+            </div>
 
-              <div className="lg:col-span-5">
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
-                  <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    {primaryResume ? "Download Resume (PDF)" : "Download Role-Tailored Resumes"}
-                  </div>
-                  <div className="mt-3 space-y-2">
-                    {visibleResumes.map((track) => (
-                      <a
-                        key={track.id}
-                        href={track.href}
-                        download={track.filename}
-                        className="group flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
-                      >
-                        <div className="min-w-0">
-                          <div>{primaryResume ? "Resume — Akash K (PDF)" : track.label}</div>
-                          {primaryResume && (
-                            <p className="mt-0.5 text-xs font-normal leading-relaxed text-[var(--text-muted)]">
-                              {track.description}
-                            </p>
-                          )}
-                        </div>
-                        <Download
-                          className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent)]"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    ))}
-                  </div>
-                </div>
+            {/* Role-Tailored Resume Cards */}
+            <div className="border border-[var(--line-strong)] bg-[var(--stage)] p-5 lg:col-span-6">
+              <div className="flex items-center justify-between border-b border-[var(--line)] pb-2.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper-60)]">
+                <span>
+                  {primaryResume ? "Download Tailored Resume (PDF)" : "Download Role-Tailored Resumes"}
+                </span>
+                <Link href="/resume/" className="text-[var(--accent)] hover:underline">
+                  /resume ↗
+                </Link>
+              </div>
+              <div className="mt-3 space-y-2">
+                {visibleResumes.map((track) => (
+                  <a
+                    key={track.id}
+                    href={track.href}
+                    download={track.filename}
+                    className="group flex items-center justify-between gap-3 border border-[var(--line)] bg-[var(--ink)] px-3.5 py-3 transition-colors hover:border-[var(--accent)]"
+                  >
+                    <div className="min-w-0">
+                      <div className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--paper)] group-hover:text-[var(--accent)]">
+                        {primaryResume ? "Resume — Akash K (PDF)" : track.label}
+                      </div>
+                      <p className="mt-0.5 text-xs text-[var(--paper-60)]">{track.description}</p>
+                    </div>
+                    <Download
+                      className="h-4 w-4 shrink-0 text-[var(--paper-40)] transition-colors group-hover:text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-[var(--border)] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <p className="font-mono text-xs text-[var(--text-muted)]">
-            Built by {PROFILE.name} · {PROFILE.shortLocation}
-          </p>
-          <p className="font-mono text-xs text-[var(--text-muted)]">
-            {PROFILE.batchBadge} · Dayananda Sagar University
-          </p>
+      {/* Editorial Giant Display Footer */}
+      <footer className="bg-[var(--ink)] pt-12">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-11">
+          <div className="grid grid-cols-1 gap-8 border-b border-[var(--line)] pb-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <span className="inline-flex h-8 w-8 items-center justify-center border border-[var(--accent)] bg-[var(--accent)] font-wordmark text-xs font-bold text-[var(--ink)]">
+                AK
+              </span>
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)]">
+                Akash K · Software Engineer
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--paper-60)]">
+                Concurrency-safe Java/Spring Boot backends, FastAPI webhooks &amp; evaluated ML/RAG
+                pipelines. Built in Bengaluru.
+              </p>
+            </div>
+
+            <nav aria-label="Case Studies">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                01 // Systems
+              </p>
+              <ul className="mt-3 space-y-1.5 font-mono text-xs text-[var(--paper-80)]">
+                {PROJECTS.slice(0, 5).map((p) => (
+                  <li key={p.id}>
+                    <Link
+                      href={`/projects/${p.id}/`}
+                      className="transition-colors hover:text-[var(--accent)]"
+                    >
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Connect">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                02 // Network
+              </p>
+              <ul className="mt-3 space-y-1.5 font-mono text-xs text-[var(--paper-80)]">
+                <li>
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[var(--accent)]"
+                  >
+                    GitHub ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[var(--accent)]"
+                  >
+                    LinkedIn ↗
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${PROFILE.email}`} className="hover:text-[var(--accent)]">
+                    Email ↗
+                  </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openTerminal("help")}
+                    className="text-left text-[var(--accent)] hover:underline"
+                  >
+                    Launch Terminal &gt;_
+                  </button>
+                </li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Personas and Resumes">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                03 // Views &amp; Resumes
+              </p>
+              <ul className="mt-3 space-y-1.5 font-mono text-xs text-[var(--paper-80)]">
+                <li>
+                  <Link href="/resume/" className="hover:text-[var(--accent)]">
+                    Resume Hub (/resume)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/p1/" className="hover:text-[var(--accent)]">
+                    SDE Persona (/p1)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/p2/" className="hover:text-[var(--accent)]">
+                    FDE Persona (/p2)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/p3/" className="hover:text-[var(--accent)]">
+                    AI/ML Persona (/p3)
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <div className="overflow-hidden py-8 text-center select-none">
+            <p
+              aria-hidden="true"
+              className="wordmark-text text-[clamp(48px,13vw,180px)] font-extrabold leading-[0.84] tracking-[-0.05em] text-[var(--paper)] opacity-90"
+            >
+              AKASH <span className="text-[var(--accent)]">K</span>
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start justify-between gap-2 border-t border-[var(--line)] py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--paper-40)] sm:flex-row sm:items-center">
+            <span>© {new Date().getFullYear()} {PROFILE.name} — {PROFILE.location}</span>
+            <span>All 9 Systems Verified on GitHub</span>
+          </div>
         </div>
       </footer>
     </>

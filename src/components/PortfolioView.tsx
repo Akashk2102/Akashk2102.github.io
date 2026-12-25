@@ -1,6 +1,7 @@
 import { ContactFooter } from "./ContactFooter";
 import { CredentialsSection } from "./CredentialsSection";
 import { Hero } from "./Hero";
+import { Marquee } from "./Marquee";
 import { Navbar } from "./Navbar";
 import { ProjectsSection } from "./ProjectsSection";
 import { SkillsMatrix } from "./SkillsMatrix";
@@ -12,12 +13,13 @@ interface PortfolioViewProps {
 
 export function PortfolioView({ persona = "all" }: PortfolioViewProps) {
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)]">
+    <div className="min-h-screen bg-[var(--ink)] text-[var(--paper)]">
       <Navbar persona={persona} />
-      <main>
+      <main id="main">
         <Hero persona={persona} />
-        <ProjectsSection persona={persona} />
+        <Marquee />
         <SkillsMatrix persona={persona} />
+        <ProjectsSection persona={persona} />
         <CredentialsSection />
       </main>
       <ContactFooter persona={persona} />

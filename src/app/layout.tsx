@@ -1,16 +1,31 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Big_Shoulders, Geist, Geist_Mono, Unbounded } from "next/font/google";
+import { FloatingControls } from "@/components/FloatingControls";
+import { TerminalModal } from "@/components/terminal/TerminalModal";
+import { TerminalProvider } from "@/lib/terminal-context";
 import "./globals.css";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const bigShoulders = Big_Shoulders({
+  subsets: ["latin"],
+  variable: "--font-big-shoulders",
+  display: "swap",
+});
+
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-unbounded",
   display: "swap",
 });
 
@@ -36,15 +51,15 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `
+const accentInitScript = `
 (function() {
   try {
-    var stored = localStorage.getItem('portfolio-theme');
-    var root = document.documentElement;
-    if (stored === 'light') {
-      root.classList.remove('dark');
+    var accent = localStorage.getItem('portfolio-accent');
+    document.documentElement.classList.add('dark');
+    if (accent === 'cyan') {
+      document.documentElement.dataset.accent = 'cyan';
     } else {
-      root.classList.add('dark');
+      document.documentElement.dataset.accent = 'emerald';
     }
   } catch (e) {
     document.documentElement.classList.add('dark');
@@ -60,14 +75,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark`}
+      className={`${geist.variable} ${geistMono.variable} ${bigShoulders.variable} ${unbounded.variable} dark`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: accentInitScript }} />
       </head>
-      <body className="min-h-screen bg-[var(--bg)] text-[var(--text-primary)] antialiased">
-        {children}
+      <body className="min-h-screen bg-[var(--ink)] text-[var(--paper)] antialiased">
+        <TerminalProvider>
+          {children}
+          <FloatingControls />
+          <TerminalModal />
+          <div className="crt" aria-hidden="true" />
+        </TerminalProvider>
       </body>
     </html>
   );
