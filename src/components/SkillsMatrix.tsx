@@ -26,12 +26,12 @@ export function SkillsMatrix({ persona = "all" }: SkillsMatrixProps) {
   };
 
   return (
-    <section id="skills" className="border-b border-[var(--line)] bg-[var(--ink)] py-20 sm:py-24">
+    <section id="about" className="border-b border-[var(--line)] bg-[var(--ink)] py-20 sm:py-24">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-11">
         {/* About / Engineering Dossier Header + Profile Grid */}
         <div className="grid grid-cols-1 gap-10 border-b border-[var(--line)] pb-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="mono-label text-[var(--accent)]">[ 01 / 04 ] · ABOUT &amp; STACK</p>
+            <p className="mono-label text-[var(--accent)]">[ 01 / 04 ] · ABOUT</p>
             <h2 className="display-heading mt-4 text-[clamp(44px,6vw,88px)] text-[var(--paper)]">
               ENGINEERING DISCIPLINE &amp; SYSTEM STACK.
             </h2>

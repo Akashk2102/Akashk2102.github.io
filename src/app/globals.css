@@ -232,6 +232,11 @@ body::after {
   animation: pulse-ring 2s var(--ease-out) infinite;
 }
 
+.text-hollow {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--paper-60);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
   .animate-marquee-right,
@@ -240,5 +245,21 @@ body::after {
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body::before,
+  body::after,
+  .crt,
+  header,
+  footer,
+  [data-no-print="true"] {
+    display: none !important;
   }
 }

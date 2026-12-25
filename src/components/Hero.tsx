@@ -16,9 +16,9 @@ import { ResumeMenu } from "./ResumeMenu";
 import { DitherCanvas } from "./visuals/DitherCanvas";
 
 const INDEX_LINKS = [
-  { index: "01", label: "About & Stack", href: "#skills" },
+  { index: "01", label: "About", href: "#about" },
   { index: "02", label: "Projects", href: "#projects" },
-  { index: "03", label: "Credentials & OSS", href: "#credentials" },
+  { index: "03", label: "Lab", href: "#lab" },
   { index: "04", label: "Contact", href: "#contact" },
 ];
 

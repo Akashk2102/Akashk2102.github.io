@@ -1,117 +1,160 @@
-import type { ProjectTrack } from "@/data/portfolio";
+import type { Project } from "@/data/portfolio";
 
 interface ProjectCoverProps {
-  id: string;
-  track: ProjectTrack;
-  indexLabel: string;
+  project: Project;
 }
 
-export function ProjectCover({ id, track, indexLabel }: ProjectCoverProps) {
+const PREVIEW_META: Record<
+  string,
+  { windowTitle: string; badge: string; cmd: string; lines: string[] }
+> = {
+  velocityseat: {
+    windowTitle: "velocityseat · concurrency-engine",
+    badge: "32 TESTS PASS",
+    cmd: "$ ./mvnw test && kubectl get hpa",
+    lines: [
+      "[redis-lua] SET seat:A14 PX 600000 NX -> ACQUIRED",
+      "[postgres]  SELECT ... FOR UPDATE -> tx committed (0 races)",
+      "[kafka]     dispatched ticket.issued.v1 | /actuator/prometheus UP",
+    ],
+  },
+  linksphere: {
+    windowTitle: "linksphere · redirect-gateway",
+    badge: "3.52T CODES",
+    cmd: "$ curl -I https://ls.local/7xK9pQ2",
+    lines: [
+      "HTTP/1.1 302 Found | Cache-Hit: redis (120 req/min limit)",
+      "[async]     click telemetry queued | SHA-256 salted IP hashed",
+      "[postgres]  atomic counter incremented | fail-open healthy",
+    ],
+  },
+  shopsphere: {
+    windowTitle: "shopsphere · order-ledger",
+    badge: "ACID SAFE",
+    cmd: "$ pytest tests/test_checkout_concurrency.py",
+    lines: [
+      "[rbac-jwt]  verified merchant & customer claims",
+      "[postgres]  SELECT ... FOR UPDATE prevented negative inventory",
+      "[redis]     catalog & cart keyspace invalidated cleanly",
+    ],
+  },
+  integrationhub: {
+    windowTitle: "integrationhub · partner-proxy",
+    badge: "37 TESTS PASS",
+    cmd: "$ pytest tests/test_webhook_hmac_replay.py",
+    lines: [
+      "[oauth2]    token refresh + AES-Fernet KMS encrypted at rest",
+      "[hmac]      X-Signature-256 + Idempotency-Key replay blocked",
+      "[resilience] token-bucket limiter + circuit-breaker backoff OK",
+    ],
+  },
+  connectflow: {
+    windowTitle: "connectflow · webhook-relay",
+    badge: "ZERO-DUP",
+    cmd: "$ uvicorn app.main:app --worker arq",
+    lines: [
+      "[verify]    HMAC-SHA256 signature valid + 5m skew guard passed",
+      "[queue]     exponential jitter retry -> 0 duplicate deliveries",
+      "[postgres]  audit cursor & dead-letter inspectable in UI",
+    ],
+  },
+  supportops: {
+    windowTitle: "supportops · rag-triage-worker",
+    badge: "HITL GUARDED",
+    cmd: "$ pytest tests/test_triage_dlq.py",
+    lines: [
+      "[rag]       top-k context retrieved -> Pydantic JSON valid",
+      "[queue]     redis.asyncio worker + exponential backoff + DLQ",
+      "[postgres]  human-in-the-loop approval required before dispatch",
+    ],
+  },
+  "p04-algorithmic-diversity": {
+    windowTitle: "p04-rag · hybrid-reranker",
+    badge: "0.7506 R@K",
+    cmd: "$ python benchmark_retrieval.py --fusion rrf --mmr",
+    lines: [
+      "[hybrid]    BM25 + FAISS RRF | Gold Recall@K: 0.7506",
+      "[quality]   nDCG@K: 0.8888 (multi-seed eval suite verified)",
+      "[latency]   mean retrieval + re-rank latency: 6.42 ms",
+    ],
+  },
+  fraudguard: {
+    windowTitle: "fraudguard · chronological-ml",
+    badge: "0.9763 AUC",
+    cmd: "$ python evaluate_chronological.py --explainer shap",
+    lines: [
+      "[split]     strict time-ordered split | SMOTE inside CV only",
+      "[xgb+shap]  ROC-AUC: 0.9763 | PR-AUC & SHAP attribution logged",
+      "[mlflow]    duckdb feature lineage + deterministic artifact stored",
+    ],
+  },
+  "emotix-ai": {
+    windowTitle: "emotix-ai · onnx-inference",
+    badge: "2.34X CPU",
+    cmd: "$ python bench_onnx_cpu.py --model resnet18",
+    lines: [
+      "[vision]    CLAHE + Haar face crop -> ResNet-18 exported to ONNX",
+      "[runtime]   ONNX CPU throughput: 2.34x speedup vs PyTorch eager",
+      "[fastapi]   /predict + confidence telemetry ready",
+    ],
+  },
+};
+
+export function ProjectCover({ project }: ProjectCoverProps) {
+  const preview = PREVIEW_META[project.id] ?? {
+    windowTitle: `${project.id} · module`,
+    badge: project.trackLabel.toUpperCase(),
+    cmd: `$ inspect ${project.id}`,
+    lines: project.verifiedMetrics.slice(0, 3),
+  };
+
   return (
-    <div className="relative h-44 w-full overflow-hidden border border-[var(--line)] bg-[var(--stage)]">
-      {/* Subtle coordinate dot matrix */}
-      <div
-        className="absolute inset-0 opacity-35"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, rgba(242,242,238,0.22) 1px, transparent 0)",
-          backgroundSize: "16px 16px",
-        }}
-      />
-
-      {/* Top left wireframe index & module key */}
-      <div className="relative z-10 flex items-center justify-between border-b border-[var(--line)] bg-[var(--ink)]/75 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--paper-60)]">
-        <span>SYS://{id}</span>
-        <span className="text-[var(--accent)]">{indexLabel}</span>
+    <div className="group relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border border-[var(--line-strong)] bg-[var(--stage)] transition-colors hover:border-[var(--accent)]">
+      {/* Terminal Window Titlebar */}
+      <div className="flex items-center justify-between border-b border-[var(--line)] bg-[#070707] px-3.5 py-2.5">
+        <div className="flex items-center gap-3">
+          <span className="flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-white/20" />
+            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+          </span>
+          <span className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--paper-60)]">
+            {preview.windowTitle}
+          </span>
+        </div>
+        <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+          • {preview.badge}
+        </span>
       </div>
 
-      {/* Track-specific technical vector schematic */}
-      <div className="relative z-10 flex h-[calc(100%-29px)] items-center justify-center p-4">
-        {track === "backend" && (
-          <svg
-            viewBox="0 0 320 110"
-            className="h-full w-full max-w-[280px] text-[var(--paper)]"
-            aria-hidden="true"
-          >
-            <g stroke="currentColor" strokeOpacity="0.22" strokeWidth="1" fill="none">
-              <line x1="56" y1="55" x2="132" y2="30" />
-              <line x1="56" y1="55" x2="132" y2="80" />
-              <line x1="188" y1="30" x2="264" y2="55" />
-              <line x1="188" y1="80" x2="264" y2="55" />
-              <line x1="160" y1="42" x2="160" y2="68" strokeDasharray="3 3" />
-            </g>
-            <g fontFamily="var(--font-mono)" fontSize="9" fill="currentColor">
-              <rect x="16" y="40" width="52" height="30" fill="#050505" stroke="currentColor" strokeOpacity="0.45" />
-              <text x="42" y="58" textAnchor="middle">CLIENT</text>
+      {/* Live Terminal / Metric Body */}
+      <div className="relative flex flex-1 flex-col justify-between p-4 font-mono text-[11px] leading-relaxed">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-25"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 1px 1px, rgba(242,242,238,0.2) 1px, transparent 0)",
+            backgroundSize: "16px 16px",
+          }}
+        />
+        <div className="relative z-10 space-y-2">
+          <div className="text-[var(--accent)]">{preview.cmd}</div>
+          <div className="space-y-1.5 text-[var(--paper-80)]">
+            {preview.lines.map((line) => (
+              <div key={line} className="truncate">
+                {line}
+              </div>
+            ))}
+          </div>
+        </div>
 
-              <rect x="122" y="15" width="76" height="28" fill="#050505" stroke="var(--accent)" />
-              <text x="160" y="33" textAnchor="middle" fill="var(--accent)">LUA LOCK</text>
-
-              <rect x="122" y="67" width="76" height="28" fill="#050505" stroke="currentColor" strokeOpacity="0.45" />
-              <text x="160" y="85" textAnchor="middle">ACID DB</text>
-
-              <rect x="252" y="40" width="52" height="30" fill="#050505" stroke="currentColor" strokeOpacity="0.45" />
-              <text x="278" y="58" textAnchor="middle">KAFKA</text>
-            </g>
-          </svg>
-        )}
-
-        {track === "fde" && (
-          <svg
-            viewBox="0 0 320 110"
-            className="h-full w-full max-w-[280px] text-[var(--paper)]"
-            aria-hidden="true"
-          >
-            <g stroke="currentColor" strokeOpacity="0.25" strokeWidth="1" fill="none">
-              <path d="M24 55 H108" />
-              <path d="M168 55 H296" />
-              <path d="M138 24 V86" strokeDasharray="2 3" />
-              <circle cx="138" cy="55" r="26" stroke="var(--accent)" strokeOpacity="0.65" />
-            </g>
-            <g fontFamily="var(--font-mono)" fontSize="9" fill="currentColor">
-              <rect x="16" y="39" width="66" height="32" fill="#050505" stroke="currentColor" strokeOpacity="0.45" />
-              <text x="49" y="58" textAnchor="middle">WEBHOOK</text>
-
-              <rect x="106" y="39" width="64" height="32" fill="#050505" stroke="var(--accent)" />
-              <text x="138" y="58" textAnchor="middle" fill="var(--accent)">HMAC/DLQ</text>
-
-              <rect x="218" y="39" width="84" height="32" fill="#050505" stroke="currentColor" strokeOpacity="0.45" />
-              <text x="260" y="58" textAnchor="middle">HITL / API</text>
-            </g>
-          </svg>
-        )}
-
-        {track === "aiml" && (
-          <svg
-            viewBox="0 0 320 110"
-            className="h-full w-full max-w-[280px] text-[var(--paper)]"
-            aria-hidden="true"
-          >
-            <g stroke="currentColor" strokeOpacity="0.25" strokeWidth="1" fill="none">
-              <polyline points="20,86 68,68 112,72 156,36 206,44 252,20 300,26" stroke="var(--accent)" strokeWidth="1.5" />
-              <line x1="20" y1="86" x2="300" y2="86" strokeOpacity="0.3" />
-              <line x1="156" y1="14" x2="156" y2="94" strokeDasharray="3 3" />
-            </g>
-            <g fill="var(--accent)">
-              <rect x="65" y="65" width="6" height="6" />
-              <rect x="153" y="33" width="6" height="6" />
-              <rect x="249" y="17" width="6" height="6" />
-            </g>
-            <g fontFamily="var(--font-mono)" fontSize="9" fill="currentColor" fillOpacity="0.72">
-              <text x="22" y="24">INDEX // BM25 + FAISS + ONNX</text>
-              <text x="22" y="100">EVAL PIPELINE VERIFIED</text>
-            </g>
-          </svg>
-        )}
+        <div className="relative z-10 flex items-center justify-between border-t border-[var(--line)] pt-2.5 text-[10px] uppercase tracking-[0.12em] text-[var(--paper-40)]">
+          <span>{project.trackLabel}</span>
+          <span className="text-[var(--paper-60)] group-hover:text-[var(--accent)]">
+            Open Case Study →
+          </span>
+        </div>
       </div>
-
-      {/* Corner crosshair */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[10px] text-[var(--paper-40)]"
-      >
-        +
-      </span>
     </div>
   );
 }

@@ -163,6 +163,14 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    href="/projects/"
+                    className="text-[var(--accent)] transition-colors hover:underline"
+                  >
+                    All projects ({String(PROJECTS.length).padStart(2, "0")}) →
+                  </Link>
+                </li>
               </ul>
             </nav>
 

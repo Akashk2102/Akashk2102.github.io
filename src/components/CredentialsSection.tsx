@@ -18,17 +18,17 @@ export function CredentialsSection() {
 
   return (
     <section
-      id="credentials"
+      id="lab"
       className="border-b border-[var(--line)] bg-[var(--ink)] py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-11">
         {/* Header */}
         <div className="border-b border-[var(--line)] pb-10">
           <p className="mono-label text-[var(--accent)]">
-            [ 03 / 04 ] · CREDENTIALS, OPEN SOURCE &amp; INTERACTIVE LAB
+            [ 03 / 04 ] · LAB, CREDENTIALS &amp; OPEN SOURCE
           </p>
           <h2 className="display-heading mt-4 text-[clamp(44px,6vw,88px)] text-[var(--paper)]">
-            ACADEMIC RECORD, OSS &amp; SHELL.
+            BUILD. BENCHMARK. VERIFY.
           </h2>
         </div>
 

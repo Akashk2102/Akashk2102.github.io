@@ -227,6 +227,11 @@ export function TerminalModal() {
           router.push("/resume/");
           return;
         }
+        if (arg === "projects") {
+          closeTerminal();
+          router.push("/projects/");
+          return;
+        }
         if (arg === "p1" || arg === "p2" || arg === "p3") {
           closeTerminal();
           router.push(`/${arg}/`);

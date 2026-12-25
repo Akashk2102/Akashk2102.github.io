@@ -18,7 +18,10 @@ export function FloatingControls() {
   }, []);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2 sm:bottom-7 sm:right-7">
+    <div
+      data-no-print="true"
+      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 sm:bottom-7 sm:right-7"
+    >
       {scrolled && (
         <button
           type="button"

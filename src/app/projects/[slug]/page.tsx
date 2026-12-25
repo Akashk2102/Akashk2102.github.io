@@ -52,11 +52,11 @@ export default async function ProjectCaseStudyPage({
         {/* Back Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-6">
           <Link
-            href="/#projects"
+            href="/projects/"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper-60)] transition-colors hover:text-[var(--accent)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to All Projects</span>
+            <span>Back</span>
           </Link>
 
           <span className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
@@ -102,13 +102,7 @@ export default async function ProjectCaseStudyPage({
           </div>
 
           <div className="lg:col-span-5">
-            <ProjectCover
-              id={project.id}
-              track={project.track}
-              indexLabel={`${String(index + 1).padStart(2, "0")} / ${String(
-                PROJECTS.length
-              ).padStart(2, "0")}`}
-            />
+            <ProjectCover project={project} />
 
             <div className="mt-5 border border-[var(--line)] bg-[var(--stage)] p-5">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper-60)]">

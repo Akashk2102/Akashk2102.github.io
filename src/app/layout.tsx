@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Big_Shoulders, Geist, Geist_Mono, Unbounded } from "next/font/google";
 import { FloatingControls } from "@/components/FloatingControls";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { TerminalModal } from "@/components/terminal/TerminalModal";
 import { TerminalProvider } from "@/lib/terminal-context";
 import "./globals.css";
@@ -83,6 +84,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[var(--ink)] text-[var(--paper)] antialiased">
         <TerminalProvider>
+          <ScrollProgress />
           {children}
           <FloatingControls />
           <TerminalModal />
