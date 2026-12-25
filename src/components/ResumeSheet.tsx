@@ -34,7 +34,7 @@ export function ResumeSheet() {
 
   const sheetProjects =
     track === "all"
-      ? PROJECTS.slice(0, 6)
+      ? PROJECTS
       : PROJECTS.filter((p) => p.track === config.projectTrack);
 
   return (

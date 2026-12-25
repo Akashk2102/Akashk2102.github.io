@@ -2,6 +2,7 @@ import type { Project } from "@/data/portfolio";
 
 interface ProjectCoverProps {
   project: Project;
+  showCaseStudyLink?: boolean;
 }
 
 const PREVIEW_META: Record<
@@ -100,7 +101,7 @@ const PREVIEW_META: Record<
   },
 };
 
-export function ProjectCover({ project }: ProjectCoverProps) {
+export function ProjectCover({ project, showCaseStudyLink = true }: ProjectCoverProps) {
   const preview = PREVIEW_META[project.id] ?? {
     windowTitle: `${project.id} · module`,
     badge: project.trackLabel.toUpperCase(),
@@ -109,26 +110,26 @@ export function ProjectCover({ project }: ProjectCoverProps) {
   };
 
   return (
-    <div className="group relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border border-[var(--line-strong)] bg-[var(--stage)] transition-colors hover:border-[var(--accent)]">
+    <div className="group relative flex min-h-[210px] w-full flex-col justify-between overflow-hidden border border-[var(--line-strong)] bg-[var(--stage)] transition-colors hover:border-[var(--accent)] sm:aspect-[16/10]">
       {/* Terminal Window Titlebar */}
-      <div className="flex items-center justify-between border-b border-[var(--line)] bg-[#070707] px-3.5 py-2.5">
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1.5" aria-hidden="true">
+      <div className="flex items-center justify-between gap-2 border-b border-[var(--line)] bg-[#070707] px-3 py-2 sm:px-3.5 sm:py-2.5">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <span className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
             <span className="h-2 w-2 rounded-full bg-white/20" />
             <span className="h-2 w-2 rounded-full bg-white/20" />
             <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
           </span>
-          <span className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--paper-60)]">
+          <span className="truncate font-mono text-[9px] uppercase tracking-[0.1em] text-[var(--paper-60)] sm:text-[10px]">
             {preview.windowTitle}
           </span>
         </div>
-        <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+        <span className="shrink-0 whitespace-nowrap font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-[var(--accent)] sm:text-[10px]">
           • {preview.badge}
         </span>
       </div>
 
       {/* Live Terminal / Metric Body */}
-      <div className="relative flex flex-1 flex-col justify-between p-4 font-mono text-[11px] leading-relaxed">
+      <div className="relative flex flex-1 flex-col justify-between p-3.5 font-mono text-[10px] leading-relaxed sm:p-4 sm:text-[11px]">
         <div
           className="pointer-events-none absolute inset-0 opacity-25"
           style={{
@@ -138,21 +139,23 @@ export function ProjectCover({ project }: ProjectCoverProps) {
           }}
         />
         <div className="relative z-10 space-y-2">
-          <div className="text-[var(--accent)]">{preview.cmd}</div>
+          <div className="break-all text-[var(--accent)]">{preview.cmd}</div>
           <div className="space-y-1.5 text-[var(--paper-80)]">
             {preview.lines.map((line) => (
-              <div key={line} className="truncate">
+              <div key={line} className="break-words">
                 {line}
               </div>
             ))}
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center justify-between border-t border-[var(--line)] pt-2.5 text-[10px] uppercase tracking-[0.12em] text-[var(--paper-40)]">
+        <div className="relative z-10 mt-3 flex items-center justify-between border-t border-[var(--line)] pt-2 text-[9px] uppercase tracking-[0.12em] text-[var(--paper-40)] sm:text-[10px]">
           <span>{project.trackLabel}</span>
-          <span className="text-[var(--paper-60)] group-hover:text-[var(--accent)]">
-            Open Case Study →
-          </span>
+          {showCaseStudyLink && (
+            <span className="text-[var(--paper-60)] group-hover:text-[var(--accent)]">
+              Open Case Study →
+            </span>
+          )}
         </div>
       </div>
     </div>

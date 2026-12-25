@@ -102,7 +102,7 @@ export default async function ProjectCaseStudyPage({
           </div>
 
           <div className="lg:col-span-5">
-            <ProjectCover project={project} />
+            <ProjectCover project={project} showCaseStudyLink={false} />
 
             <div className="mt-5 border border-[var(--line)] bg-[var(--stage)] p-5">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper-60)]">

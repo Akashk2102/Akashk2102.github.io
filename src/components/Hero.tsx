@@ -71,7 +71,7 @@ export function Hero({ persona = "all" }: HeroProps) {
 
       {/* Centered Bayer-dithered interactive canvas on large screens */}
       <div
-        className="pointer-events-auto relative mx-auto hidden max-w-[1440px] lg:block lg:h-0"
+        className="pointer-events-none relative mx-auto hidden max-w-[1440px] lg:block lg:h-0"
         aria-hidden="true"
       >
         <div className="lg:absolute lg:right-[14vw] lg:top-[128px] lg:h-[440px] lg:w-[440px] xl:h-[490px] xl:w-[490px]">

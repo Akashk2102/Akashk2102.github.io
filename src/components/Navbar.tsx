@@ -61,10 +61,10 @@ export function Navbar({ persona = "all" }: NavbarProps) {
   const isProjectsRoute = pathname?.startsWith("/projects");
 
   return (
-    <header className="sticky top-[var(--frame)] z-40 mx-[var(--frame)]">
+    <header className="sticky top-[var(--frame)] z-40 mx-[var(--frame)] border-b border-[var(--line)] bg-[#050505]/92 backdrop-blur-md">
       <nav
         aria-label="Primary"
-        className="mx-auto grid h-16 max-w-[1440px] grid-cols-2 items-center gap-4 bg-gradient-to-b from-[#050505]/98 via-[#050505]/92 to-[#050505]/0 px-4 sm:px-8 lg:grid-cols-[1fr_auto_auto_auto_1fr] lg:gap-8 lg:px-11"
+        className="mx-auto grid h-16 max-w-[1440px] grid-cols-2 items-center gap-4 px-4 sm:px-8 lg:grid-cols-[1fr_auto_auto_auto_1fr] lg:gap-8 lg:px-11"
       >
         {/* Left Brand with Green Accent Dots */}
         <Link
