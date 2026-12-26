@@ -5,11 +5,11 @@ import { ArrowLeft, Printer } from "lucide-react";
 import {
   CERTIFICATIONS,
   EDUCATION,
-  FEATURED_PROJECT_IDS,
   OPEN_SOURCE,
   PROFILE,
-  PROJECTS,
+  getPersonaBasePath,
   getPersonaConfig,
+  getProjectsForPersona,
   type PortfolioPersonaKey,
   type Project,
 } from "@/data/portfolio";
@@ -23,23 +23,12 @@ export function ResumeSheet({ persona = "all" }: ResumeSheetProps) {
   const btech = EDUCATION[0];
   const pu = EDUCATION[1];
 
-  const backHref =
-    persona === "all"
-      ? "/"
-      : persona === "sde"
-      ? "/p1/"
-      : persona === "fde"
-      ? "/p2/"
-      : "/p3/";
+  const base = getPersonaBasePath(persona);
+  const backHref = base ? `${base}/` : "/";
 
   // Main portfolio shows the combined resume with flagship best projects;
-  // each persona route (/p1, /p2, /p3) renders only its track's projects.
-  const sheetProjects: Project[] =
-    persona === "all"
-      ? FEATURED_PROJECT_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(
-          (p): p is Project => p !== undefined
-        )
-      : PROJECTS.filter((p) => p.track === config.projectTrack);
+  // each persona route (/p1, /p2, /p3, /p4) renders its tailored project set.
+  const sheetProjects: Project[] = getProjectsForPersona(persona);
 
   return (
     <div className="mx-auto max-w-[960px] px-4 pb-24 pt-10 sm:px-8 print:max-w-none print:p-0">

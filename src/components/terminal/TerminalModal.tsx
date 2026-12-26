@@ -88,14 +88,14 @@ export function TerminalModal() {
         appendLines([
           { kind: "accent", text: "AVAILABLE COMMANDS:" },
           { kind: "output", text: "  whoami                Identity, batch, CGPA, focus" },
-          { kind: "output", text: "  ls [projects]         List all 9 systems & files" },
+          { kind: "output", text: `  ls [projects]         List all ${PROJECTS.length} systems & files` },
           { kind: "output", text: "  cat profile.txt       Education & key contact" },
           { kind: "output", text: "  cat opensource.log    TensorPass PR #700 & Issue #704" },
           { kind: "output", text: "  cat certs.txt         Verified AWS & Infosys credentials" },
-          { kind: "output", text: "  cat projects/<id>     Inspect project architecture (e.g. velocityseat)" },
+          { kind: "output", text: "  cat projects/<id>     Inspect project architecture (e.g. harmony-memory)" },
           { kind: "output", text: "  skills                List engineering domains" },
-          { kind: "output", text: "  resumes               Show tailored PDF links & /resume hub" },
-          { kind: "output", text: "  open <target>         Navigate: <slug>, p1, p2, p3, resume, github" },
+          { kind: "output", text: "  resumes               Show tailored web resumes (/resume, /p1-p4/resume)" },
+          { kind: "output", text: "  open <target>         Navigate: <slug>, p1..p4, resume, github" },
           { kind: "output", text: "  accent <green|cyan>   Switch signature phosphor color" },
           { kind: "output", text: "  clear                 Clear terminal buffer" },
         ]);
@@ -114,7 +114,7 @@ export function TerminalModal() {
       if (cmd === "ls") {
         if (!arg || arg === "projects" || arg === "projects/") {
           appendLines([
-            { kind: "accent", text: "FILES & REPOSITORIES (9 systems):" },
+            { kind: "accent", text: `FILES & REPOSITORIES (${PROJECTS.length} systems):` },
             { kind: "output", text: "  profile.txt   opensource.log   certs.txt   resumes/" },
             ...PROJECTS.map((p) => ({
               kind: "output" as const,
@@ -190,11 +190,12 @@ export function TerminalModal() {
 
       if (cmd === "resumes") {
         appendLines([
-          { kind: "accent", text: "WEB RESUMES (in browser — run 'open resume' or 'open p1/resume'):" },
+          { kind: "accent", text: "WEB RESUMES (in browser — run 'open resume' or 'open p4/resume'):" },
           { kind: "output", text: "  COMBINED  -> /resume/     (Flagship projects & combined core stack)" },
           { kind: "output", text: "  SDE       -> /p1/resume/  (Distributed Java/Spring Boot & ACID)" },
           { kind: "output", text: "  FDE       -> /p2/resume/  (FastAPI, OAuth 2.0, HMAC & HITL)" },
           { kind: "output", text: "  AI / ML   -> /p3/resume/  (Hybrid RAG, XGBoost & ONNX)" },
+          { kind: "output", text: "  MEMORY    -> /p4/resume/  (Harmony Memory, Vector DB & PDF Ingestion)" },
         ]);
         return;
       }
@@ -231,12 +232,12 @@ export function TerminalModal() {
           router.push("/projects/");
           return;
         }
-        if (arg === "p1/resume" || arg === "p2/resume" || arg === "p3/resume") {
+        if (arg === "p1/resume" || arg === "p2/resume" || arg === "p3/resume" || arg === "p4/resume") {
           closeTerminal();
           router.push(`/${arg}/`);
           return;
         }
-        if (arg === "p1" || arg === "p2" || arg === "p3") {
+        if (arg === "p1" || arg === "p2" || arg === "p3" || arg === "p4") {
           closeTerminal();
           router.push(`/${arg}/`);
           return;
@@ -248,7 +249,7 @@ export function TerminalModal() {
           router.push(`/projects/${proj.id}/`);
           return;
         }
-        appendLines([{ kind: "error", text: `open: unknown target '${arg}'. Try: velocityseat, p1, p2, p3, resume, github` }]);
+        appendLines([{ kind: "error", text: `open: unknown target '${arg}'. Try: harmony-memory, velocityseat, p1..p4, resume, github` }]);
         return;
       }
 

@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { PROFILE, type PortfolioPersonaKey } from "@/data/portfolio";
+import {
+  PROFILE,
+  getPersonaBasePath,
+  getPersonaResumeHref,
+  type PortfolioPersonaKey,
+} from "@/data/portfolio";
 
 const LEFT_NAV = [
   { index: "01", label: "About", id: "about" },
@@ -25,11 +30,18 @@ export function Navbar({ persona = "all" }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
 
-  const basePrefix =
-    persona === "all" ? "" : `/${persona === "sde" ? "p1" : persona === "fde" ? "p2" : "p3"}`;
+  const basePrefix = getPersonaBasePath(persona);
 
   const isHomeRoute =
-    pathname === "/" || pathname === "/p1" || pathname === "/p1/" || pathname === "/p2" || pathname === "/p2/" || pathname === "/p3" || pathname === "/p3/";
+    pathname === "/" ||
+    pathname === "/p1" ||
+    pathname === "/p1/" ||
+    pathname === "/p2" ||
+    pathname === "/p2/" ||
+    pathname === "/p3" ||
+    pathname === "/p3/" ||
+    pathname === "/p4" ||
+    pathname === "/p4/";
 
   useEffect(() => {
     if (!isHomeRoute) return;
@@ -57,7 +69,7 @@ export function Navbar({ persona = "all" }: NavbarProps) {
   }, [isHomeRoute]);
 
   const resolveHash = (id: string) => `${basePrefix || ""}/#${id}`;
-  const resumeHref = basePrefix ? `${basePrefix}/resume/` : "/resume/";
+  const resumeHref = getPersonaResumeHref(persona);
   const isResumeActive = pathname?.endsWith("/resume") || pathname?.endsWith("/resume/");
   const isProjectsRoute = pathname?.startsWith("/projects");
 

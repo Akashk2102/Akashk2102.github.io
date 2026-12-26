@@ -7,6 +7,7 @@ import {
   EDUCATION,
   PROFILE,
   getPersonaConfig,
+  getPersonaResumeHref,
   type PortfolioPersonaKey,
 } from "@/data/portfolio";
 import { useTerminal } from "@/lib/terminal-context";
@@ -30,14 +31,7 @@ export function Hero({ persona = "all" }: HeroProps) {
   const { openTerminal } = useTerminal();
   const [istTime, setIstTime] = useState("--:--:-- IST");
 
-  const resumeHref =
-    persona === "all"
-      ? "/resume/"
-      : persona === "sde"
-      ? "/p1/resume/"
-      : persona === "fde"
-      ? "/p2/resume/"
-      : "/p3/resume/";
+  const resumeHref = getPersonaResumeHref(persona);
 
   useEffect(() => {
     const updateClock = () => {
@@ -66,6 +60,8 @@ export function Hero({ persona = "all" }: HeroProps) {
       ? "RELIABLE API & AI MIDDLEWARE."
       : persona === "aiml"
       ? "EVALUATED ML & RAG PIPELINES."
+      : persona === "memory"
+      ? "LOW-LATENCY AI MEMORY & VECTOR SEARCH."
       : "SYSTEMS THAT SCALE UNDER LOAD.";
 
   return (

@@ -7,6 +7,7 @@ import {
   PROFILE,
   PROJECTS,
   getPersonaConfig,
+  getPersonaResumeHref,
   type PortfolioPersonaKey,
 } from "@/data/portfolio";
 import { useTerminal } from "@/lib/terminal-context";
@@ -21,14 +22,7 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
   const config = getPersonaConfig(persona);
   const { openTerminal } = useTerminal();
 
-  const resumeHref =
-    persona === "all"
-      ? "/resume/"
-      : persona === "sde"
-      ? "/p1/resume/"
-      : persona === "fde"
-      ? "/p2/resume/"
-      : "/p3/resume/";
+  const resumeHref = getPersonaResumeHref(persona);
 
   const footerProjects = FEATURED_PROJECT_IDS.map((id) =>
     PROJECTS.find((p) => p.id === id)
@@ -248,6 +242,11 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
                     AI/ML Track (/p3)
                   </Link>
                 </li>
+                <li>
+                  <Link href="/p4/" className="hover:text-[var(--accent)]">
+                    Vector DB Track (/p4)
+                  </Link>
+                </li>
               </ul>
             </nav>
           </div>
@@ -263,7 +262,7 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
 
           <div className="flex flex-col items-start justify-between gap-2 border-t border-[var(--line)] py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--paper-40)] sm:flex-row sm:items-center">
             <span>© {new Date().getFullYear()} {PROFILE.name} — {PROFILE.location}</span>
-            <span>All 9 Systems Verified on GitHub</span>
+            <span>All {PROJECTS.length} Systems Verified on GitHub</span>
           </div>
         </div>
       </footer>

@@ -99,6 +99,26 @@ const PREVIEW_META: Record<
       "[fastapi]   /predict + confidence telemetry ready",
     ],
   },
+  "harmony-memory": {
+    windowTitle: "harmony-memory · retrieval-engine",
+    badge: "0.386ms P50",
+    cmd: "$ python -m eval.replay --mode live",
+    lines: [
+      "[hot-read]  FTS5 BM25 + cosine decay -> p50 0.386ms / p95 3.431ms",
+      "[replay]    16/16 checkpoints passed | $0.00448/user/mo unit cost",
+      "[wal-store] slot_key supersession + PII guard | 25/25 Pytest OK",
+    ],
+  },
+  "gst-invoice-inbox": {
+    windowTitle: "gst-invoice-inbox · pdf-ingestion",
+    badge: "99.4% OCR",
+    cmd: "$ python -m synthetic.evaluate_accuracy",
+    lines: [
+      "[ingest]    PyMuPDF + OpenCV deskew/CLAHE + SHA-256 deduplication",
+      "[benchmark] 100.0% (90 text PDFs) | 99.4% (+30.9 pp) on 60 scans",
+      "[schema]    SQLAlchemy 2.0 Postgres-ready + DuckDB SQL register",
+    ],
+  },
 };
 
 export function ProjectCover({ project, showCaseStudyLink = true }: ProjectCoverProps) {

@@ -98,7 +98,9 @@ export default async function ProjectCaseStudyPage({
                     ? "/p1/resume/"
                     : project.track === "fde"
                     ? "/p2/resume/"
-                    : "/p3/resume/"
+                    : project.track === "aiml"
+                    ? "/p3/resume/"
+                    : "/p4/resume/"
                 }
                 className="inline-flex h-11 items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-5 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >

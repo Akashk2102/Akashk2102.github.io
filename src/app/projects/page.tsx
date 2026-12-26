@@ -8,7 +8,7 @@ import { PROJECTS } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "All Projects — Akash K",
   description:
-    "Complete engineering index of all 9 repositories across Distributed Java/Spring Boot backends, FastAPI integrations, and Applied AI/ML pipelines.",
+    "Complete engineering index of all 11 repositories across Distributed Java/Spring Boot backends, FastAPI integrations, AI Memory systems, and Applied AI/ML pipelines.",
 };
 
 export default function AllProjectsPage() {
@@ -30,9 +30,9 @@ export default function AllProjectsPage() {
             END TO END.
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--paper-80)]">
-            Distributed transaction engines, webhook &amp; OAuth integration proxies, and evaluated
-            ML/RAG systems — each documented with its engineering constraints, architecture decisions,
-            and automated test suites.
+            Distributed transaction engines, webhook &amp; OAuth integration proxies, sub-4ms AI
+            memory stores, and evaluated ML/RAG systems — each documented with its engineering
+            constraints, architecture decisions, and automated test suites.
           </p>
         </header>
 

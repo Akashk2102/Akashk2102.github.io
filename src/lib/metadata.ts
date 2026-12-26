@@ -47,6 +47,18 @@ const PERSONA_KEYWORDS: Record<PortfolioPersonaKey, string[]> = {
     "ONNX Runtime",
     "Bengaluru",
   ],
+  memory: [
+    "Akash K",
+    "AI Memory Systems",
+    "Vector Databases",
+    "PostgreSQL",
+    "FAISS",
+    "BM25",
+    "Hybrid Search",
+    "SQLAlchemy",
+    "Python",
+    "Bengaluru",
+  ],
 };
 
 export function getPersonaMetadata(persona: PortfolioPersonaKey): Metadata {

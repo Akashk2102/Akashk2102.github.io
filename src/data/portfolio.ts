@@ -1,5 +1,5 @@
-export type ProjectTrack = "backend" | "fde" | "aiml";
-export type PortfolioPersonaKey = "all" | "sde" | "fde" | "aiml";
+export type ProjectTrack = "backend" | "fde" | "aiml" | "memory";
+export type PortfolioPersonaKey = "all" | "sde" | "fde" | "aiml" | "memory";
 
 export interface PersonaNavLink {
   id: PortfolioPersonaKey;
@@ -20,6 +20,7 @@ export interface PersonaConfig {
   tagline: string;
   highlights: HighlightItem[];
   projectTrack: "all" | ProjectTrack;
+  projectIds?: readonly string[];
   projectsEyebrow: string;
   projectsHeading: string;
   projectsDescription: string;
@@ -148,10 +149,11 @@ export const RESUME_TRACKS: ResumeTrack[] = [
 ];
 
 export const PROJECT_TRACKS: { id: "all" | ProjectTrack; label: string; count: number }[] = [
-  { id: "all", label: "All", count: 9 },
+  { id: "all", label: "All", count: 11 },
   { id: "backend", label: "Backend & SDE", count: 3 },
   { id: "fde", label: "API & FDE", count: 3 },
   { id: "aiml", label: "AI / ML & GenAI", count: 3 },
+  { id: "memory", label: "AI Memory & Ingestion", count: 2 },
 ];
 
 export const PROJECTS: Project[] = [
@@ -465,13 +467,80 @@ export const PROJECTS: Project[] = [
       "Pytest",
     ],
   },
+
+  // Track 4 — AI Memory Systems, Vector Search & Ingestion
+  {
+    id: "harmony-memory",
+    title: "Harmony Memory",
+    subtitle: "Low-Latency Personal AI Memory & Hybrid Retrieval Engine",
+    track: "memory",
+    trackLabel: "Memory & Vector DB",
+    repoUrl: "https://github.com/Akashk2102/harmony-memory",
+    summary:
+      "Policy-governed persistent memory engine delivering <4ms zero-LLM hot hybrid retrieval and $0.0045/user/month unit economics.",
+    problem:
+      "Calling an LLM on every memory read creates high tail latency and cost, while naive vector search leaks stale, opted-out, or cross-context facts.",
+    architecture: [
+      "Engineered a two-path architecture separating zero-LLM hot retrieval (<300 ms SLA) from policy-gated async Gemini/OpenAI extraction and consolidation.",
+      "Fused SQLite FTS5 BM25 lexical recall, cosine similarity scoring, query-coverage scaling, multiplicative recency decay, and TTL/tombstone filters to reach p50 = 0.386 ms and p95 = 3.431 ms.",
+      "Enforced transactional SQLite WAL commits (DELETE before UPSERT, slot_key supersession) behind deterministic PII/opt-out guardrails; passed 16/16 live Gemini chronological replay checkpoints ($0.00448/user/mo), 25/25 Pytest tests, and Ruff checks.",
+    ],
+    verifiedMetrics: [
+      "0.386 ms p50 · 3.431 ms p95",
+      "16/16 replay · $0.0045/user/mo",
+      "25/25 Pytest + Ruff clean",
+    ],
+    stack: [
+      "Python 3.11",
+      "FastAPI",
+      "SQLite FTS5 / WAL",
+      "Sentence Transformers",
+      "Gemini API",
+      "Pydantic",
+      "Pytest",
+    ],
+  },
+  {
+    id: "gst-invoice-inbox",
+    title: "GST Invoice Inbox",
+    subtitle: "Multi-Tenant Document Ingestion & SQL Validation Engine",
+    track: "memory",
+    trackLabel: "Memory & Vector DB",
+    repoUrl: "https://github.com/Akashk2102/gst-invoice-inbox",
+    summary:
+      "Multi-client PDF/image document ingestion, OCR preprocessing, and DuckDB/SQLAlchemy validation platform.",
+    problem:
+      "Financial and enterprise document pipelines ingest mixed text PDFs and degraded phone scans that fail brittle extractors and leak across tenant scopes.",
+    architecture: [
+      "Built a multi-client, FY-isolated SQLAlchemy 2.0 + Pydantic v2 ingestion schema (Postgres-ready via DATABASE_URL) with watched-folder scanning and SHA-256 deduplication.",
+      "Paired PyMuPDF native text extraction with OpenCV preprocessing (2400px upscale, bilateral denoise, Hough-line deskew, CLAHE) + Tesseract/RapidOCR and Gemini/OpenAI/Ollama structured extraction.",
+      "Benchmarked 150 synthetic invoices: 100.0% exact field accuracy across 90 text PDFs and 99.4% (+30.9 pp) OCR accuracy across 60 degraded scans, with DuckDB/Pandas registers and Docker Compose.",
+    ],
+    verifiedMetrics: [
+      "100.0% accuracy (90 text PDFs)",
+      "99.4% OCR (+30.9 pp on 60 scans)",
+      "SQLAlchemy 2.0 + DuckDB + Docker",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy 2.0",
+      "PostgreSQL-ready",
+      "DuckDB SQL",
+      "PyMuPDF",
+      "OpenCV",
+      "Docker",
+      "Pytest",
+    ],
+  },
 ];
 
 export const FEATURED_PROJECT_IDS = [
   "velocityseat",
+  "harmony-memory",
+  "p04-algorithmic-diversity",
   "integrationhub",
   "supportops",
-  "p04-algorithmic-diversity",
   "fraudguard",
 ] as const;
 
@@ -574,7 +643,7 @@ export const PERSONA_NAV_LINKS: PersonaNavLink[] = [
     id: "all",
     label: "All Tracks",
     shortLabel: "Overview",
-    description: "Complete 9-project engineering overview across SDE, FDE, and AI/ML",
+    description: "Complete 11-project engineering overview across SDE, FDE, AI/ML & Memory Systems",
     href: "/",
   },
   {
@@ -598,6 +667,13 @@ export const PERSONA_NAV_LINKS: PersonaNavLink[] = [
     description: "Hybrid BM25+FAISS RAG, XGBoost + SHAP fraud detection & ONNX serving",
     href: "/p3",
   },
+  {
+    id: "memory",
+    label: "AI Memory & Vector DB",
+    shortLabel: "Memory / Vector DB",
+    description: "Low-latency hybrid memory stores, FAISS/BM25 retrieval, PDF ingestion & PostgreSQL",
+    href: "/p4",
+  },
 ];
 
 export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
@@ -616,7 +692,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsEyebrow: "Selected Engineering Work",
     projectsHeading: "Production Systems & Research",
     projectsDescription:
-      "9 repositories spanning concurrency-safe Java backends, OAuth/webhook integration middleware, and evaluated ML/RAG pipelines.",
+      "11 repositories spanning concurrency-safe Java backends, OAuth/webhook integration middleware, hybrid AI memory stores, and evaluated ML/RAG pipelines.",
     skillsDescription:
       "Noticeable, production-verified core technologies across distributed backends, integration APIs, and applied AI.",
     skills: SKILL_CATEGORIES,
@@ -801,10 +877,109 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     contactDescription:
       "Available for AI/ML and GenAI engineering internships and 2027 new-grad roles. Inspect my AI/ML web resume or reach out via email.",
   },
+  memory: {
+    id: "memory",
+    href: "/p4",
+    badgeLabel: "AI Memory & Vector DB",
+    navLabel: "Vector DB",
+    metaTitle: "Akash K — AI Memory Systems, Vector Search & SQL Retrieval Engineering",
+    metaDescription:
+      "AI Memory Systems & Vector DB portfolio of Akash K: Harmony Memory (0.386 ms p50 hybrid store), P04 BM25+FAISS RAG (0.7506 Recall@K, 6.42 ms), GST Invoice PDF ingestion, and SupportOps PostgreSQL 16.",
+    headline: "AI Memory Systems · Vector Search, Hybrid Retrieval & SQL Pipelines",
+    tagline:
+      "B.Tech CSE Undergraduate (2027 Batch) engineering sub-4ms persistent agent memory stores, BM25 + FAISS hybrid RAG benchmarks, multi-format PDF/doc ingestion pipelines, and PostgreSQL 16 / SQLAlchemy backends.",
+    highlights: [
+      {
+        title: "Hybrid Memory Engines",
+        description: "FTS5 BM25 + cosine decay, WAL & TTL (0.386 ms p50)",
+      },
+      {
+        title: "Dense & RRF Retrieval",
+        description: "FAISS + all-MiniLM-L6-v2 benchmarks (0.751 Recall@K)",
+      },
+      {
+        title: "Document & Code Ingestion",
+        description: "PyMuPDF PDF parsing, OpenCV OCR & SHA-256 dedup",
+      },
+      {
+        title: "PostgreSQL & SQLAlchemy",
+        description: "Relational schemas, ACID guards, DuckDB & Docker",
+      },
+    ],
+    projectTrack: "memory",
+    projectIds: [
+      "harmony-memory",
+      "p04-algorithmic-diversity",
+      "gst-invoice-inbox",
+      "supportops",
+    ],
+    projectsEyebrow: "Memory Stores, Retrieval & Ingestion",
+    projectsHeading: "AI Memory & Vector DB Systems",
+    projectsDescription:
+      "4 focused systems covering persistent agent memory retrieval, dense/lexical hybrid ranking benchmarks, multi-format document ingestion, and PostgreSQL 16 async pipelines.",
+    skillsDescription:
+      "Databases, hybrid vector + keyword retrieval, document ingestion pipelines, and automated latency/recall evaluation.",
+    skills: [
+      {
+        category: "Languages & Databases",
+        items: ["Python", "SQL", "PostgreSQL 16", "SQLAlchemy 2.0", "DuckDB SQL", "SQLite (FTS5 / WAL)", "Redis"],
+      },
+      {
+        category: "Vector Search & Memory",
+        items: ["FAISS", "BM25", "RRF Hybrid Search", "Sentence Transformers", "Cosine Similarity", "Chunking & TTL"],
+      },
+      {
+        category: "Ingestion & Backends",
+        items: ["FastAPI", "Pydantic", "PyMuPDF", "OpenCV & OCR", "OpenAI / Gemini RAG", "Async Queues"],
+      },
+      {
+        category: "Evals & Infrastructure",
+        items: ["Recall@K / MRR / nDCG@K", "Latency Profiling", "Docker", "AWS (EC2, S3)", "Pytest", "Playwright"],
+      },
+    ],
+    contactHeading: "Open to AI Memory Systems, Vector DB & RAG Infrastructure Roles",
+    contactDescription:
+      "Available for AI Memory, Vector Search, and Backend/Data engineering internships and 2027 new-grad roles. Inspect my tailored web resume or reach out via email.",
+  },
 };
 
 export function getPersonaConfig(persona: PortfolioPersonaKey): PersonaConfig {
   return PERSONA_CONFIGS[persona];
+}
+
+export function getPersonaBasePath(persona: PortfolioPersonaKey): string {
+  switch (persona) {
+    case "sde":
+      return "/p1";
+    case "fde":
+      return "/p2";
+    case "aiml":
+      return "/p3";
+    case "memory":
+      return "/p4";
+    default:
+      return "";
+  }
+}
+
+export function getPersonaResumeHref(persona: PortfolioPersonaKey): string {
+  const base = getPersonaBasePath(persona);
+  return base ? `${base}/resume/` : "/resume/";
+}
+
+export function getProjectsForPersona(persona: PortfolioPersonaKey): Project[] {
+  const config = PERSONA_CONFIGS[persona];
+  if (config.projectIds) {
+    return config.projectIds
+      .map((id) => PROJECTS.find((p) => p.id === id))
+      .filter((p): p is Project => p !== undefined);
+  }
+  if (config.projectTrack === "all") {
+    return FEATURED_PROJECT_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(
+      (p): p is Project => p !== undefined
+    );
+  }
+  return PROJECTS.filter((p) => p.track === config.projectTrack);
 }
 
 export function getSkillsForPersona(persona: PortfolioPersonaKey): SkillCategory[] {

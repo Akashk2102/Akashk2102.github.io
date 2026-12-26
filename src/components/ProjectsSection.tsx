@@ -4,9 +4,9 @@ import { useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import {
-  FEATURED_PROJECT_IDS,
   PROJECTS,
   getPersonaConfig,
+  getProjectsForPersona,
   type PortfolioPersonaKey,
   type Project,
 } from "@/data/portfolio";
@@ -20,12 +20,7 @@ export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
   const config = getPersonaConfig(persona);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  const featuredProjects: Project[] =
-    persona === "all"
-      ? FEATURED_PROJECT_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(
-          (p): p is Project => p !== undefined
-        )
-      : PROJECTS.filter((p) => p.track === config.projectTrack);
+  const featuredProjects: Project[] = getProjectsForPersona(persona);
 
   const scrollTrack = (direction: -1 | 1) => {
     const el = trackRef.current;
@@ -93,7 +88,7 @@ export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
               href="/projects/"
               className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper-80)] transition-colors hover:text-[var(--accent)]"
             >
-              <span>All projects ({String(PROJECTS.length).padStart(2, "0")})</span>
+              <span>All projects ({PROJECTS.length})</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent)]" />
             </Link>
           </div>
@@ -185,7 +180,7 @@ export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
                 PROJECTS
               </span>
               <p className="mt-3 text-xs leading-relaxed text-[var(--paper-60)]">
-                Browse the complete index of all 9 repositories with architecture decisions, benchmarks, and links.
+                Browse the complete index of all {PROJECTS.length} repositories with architecture decisions, benchmarks, and links.
               </p>
             </div>
             <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper)] group-hover:text-[var(--accent)]">
