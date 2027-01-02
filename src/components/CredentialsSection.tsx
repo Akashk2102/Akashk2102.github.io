@@ -7,8 +7,8 @@ import { useTerminal } from "@/lib/terminal-context";
 const LAB_SHORTCUTS = [
   { name: "whoami", tag: "Identity · DSU 2027 · CGPA 8.38", command: "whoami" },
   { name: "cat opensource.log", tag: "TensorPass AI Connect · PR #700 & Issue #704", command: "cat opensource.log" },
-  { name: "cat projects/velocityseat", tag: "Redis Lua Locks · PostgreSQL ACID · Kafka", command: "cat projects/velocityseat" },
-  { name: "cat projects/supportops", tag: "OpenAI/Gemini RAG · HITL Queue · 26 Tests", command: "cat projects/supportops" },
+  { name: "cat projects/velocityseat", tag: "Redis Seat Locks · PostgreSQL ACID · Kafka", command: "cat projects/velocityseat" },
+  { name: "cat projects/supportops", tag: "OpenAI/Gemini Triage · HITL Queue · 27 Tests", command: "cat projects/supportops" },
   { name: "cat certs.txt", tag: "AWS Cloud Architecting & Foundations · Infosys", command: "cat certs.txt" },
   { name: "resumes", tag: "Combined · SDE · FDE · AI/ML Web Resumes", command: "resumes" },
 ];

@@ -4,6 +4,7 @@ import { FloatingControls } from "@/components/FloatingControls";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { TerminalModal } from "@/components/terminal/TerminalModal";
 import { TerminalProvider } from "@/lib/terminal-context";
+import { OG_IMAGE, SITE_URL } from "@/lib/metadata";
 import "./globals.css";
 
 const geist = Geist({
@@ -31,6 +32,7 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Akash K — Software Engineer | Distributed Systems, APIs & Applied AI",
   description:
     "B.Tech CSE Undergraduate (2027 Batch) in Bengaluru, India building concurrency-safe Java/Spring Boot backends, FastAPI integration middleware, and evaluated ML/RAG pipelines.",
@@ -49,7 +51,9 @@ export const metadata: Metadata = {
     description:
       "Distributed Systems, API Integrations & Applied AI — Portfolio of Akash K (Bengaluru, India).",
     type: "website",
+    images: [OG_IMAGE],
   },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
 const accentInitScript = `

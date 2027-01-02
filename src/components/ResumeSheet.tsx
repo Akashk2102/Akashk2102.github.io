@@ -13,6 +13,7 @@ import {
   type PortfolioPersonaKey,
   type Project,
 } from "@/data/portfolio";
+import { RESUME_BULLETS } from "@/data/resume-bullets";
 
 interface ResumeSheetProps {
   persona?: PortfolioPersonaKey;
@@ -160,9 +161,11 @@ export function ResumeSheet({ persona = "all" }: ResumeSheetProps) {
               <p className="font-mono text-xs text-[var(--paper-60)] print:text-black/70">
                 {project.stack.slice(0, 5).join(" · ")}
               </p>
-              <p className="text-sm leading-relaxed">
-                {project.summary} {project.architecture[0]}
-              </p>
+              <ul className="list-disc space-y-1 pl-4 text-sm leading-relaxed marker:text-[var(--accent)] print:marker:text-black">
+                {(RESUME_BULLETS[project.id] ?? [project.summary]).map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
             </div>
           ))}
         </section>

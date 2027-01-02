@@ -229,22 +229,22 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
                 </li>
                 <li>
                   <Link href="/p1/" className="hover:text-[var(--accent)]">
-                    SDE Track (/p1)
+                    Backend Portfolio
                   </Link>
                 </li>
                 <li>
                   <Link href="/p2/" className="hover:text-[var(--accent)]">
-                    FDE Track (/p2)
+                    Integrations Portfolio
                   </Link>
                 </li>
                 <li>
                   <Link href="/p3/" className="hover:text-[var(--accent)]">
-                    AI/ML Track (/p3)
+                    AI/ML Portfolio
                   </Link>
                 </li>
                 <li>
                   <Link href="/p4/" className="hover:text-[var(--accent)]">
-                    Vector DB Track (/p4)
+                    AI Memory Portfolio
                   </Link>
                 </li>
               </ul>
@@ -261,7 +261,7 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
           </div>
 
           <div className="flex flex-col items-start justify-between gap-2 border-t border-[var(--line)] py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--paper-40)] sm:flex-row sm:items-center">
-            <span>© {new Date().getFullYear()} {PROFILE.name} — {PROFILE.location}</span>
+            <span>© {PROFILE.name} — {PROFILE.location}</span>
             <span>All {PROJECTS.length} Systems Verified on GitHub</span>
           </div>
         </div>

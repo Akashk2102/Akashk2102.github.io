@@ -92,7 +92,7 @@ export const PROFILE = {
   name: "Akash K",
   headline: "Software Engineer · Distributed Systems, API Integrations & Applied AI",
   tagline:
-    "B.Tech CSE Undergraduate (2027 Batch) building concurrency-safe backend systems, production API middleware, and evaluated ML/RAG pipelines.",
+    "B.Tech CSE Undergraduate (2027 Batch) building concurrency-safe backend systems, secure API middleware, and evaluated ML/RAG pipelines.",
   location: "Bengaluru, Karnataka, India",
   shortLocation: "Bengaluru, India",
   batchBadge: "2027 B.Tech CSE",
@@ -117,7 +117,7 @@ export const ENGINEERING_HIGHLIGHTS: HighlightItem[] = [
   },
   {
     title: "Automated Testing",
-    description: "Unit & integration test suites across repos",
+    description: "352 passing tests across 11 projects",
   },
 ];
 
@@ -127,7 +127,7 @@ export const RESUME_TRACKS: ResumeTrack[] = [
     label: "SDE / Backend Resume",
     shortLabel: "SDE / Backend",
     description: "Distributed Java/Spring Boot, concurrency locks, Kafka & ACID systems",
-    href: "/resumes/Akash_K_SDE.pdf",
+    href: "/p1/resume/",
     filename: "Akash_K_SDE.pdf",
   },
   {
@@ -135,7 +135,7 @@ export const RESUME_TRACKS: ResumeTrack[] = [
     label: "FDE / Integrations Resume",
     shortLabel: "FDE / Integrations",
     description: "FastAPI middleware, OAuth 2.0, HMAC webhooks, async queues & HITL",
-    href: "/resumes/Akash_K_FDE.pdf",
+    href: "/p2/resume/",
     filename: "Akash_K_FDE.pdf",
   },
   {
@@ -143,7 +143,7 @@ export const RESUME_TRACKS: ResumeTrack[] = [
     label: "AI / ML Resume",
     shortLabel: "AI / ML",
     description: "RAG retrieval, leak-free tabular ML, PyTorch-to-ONNX inference & evals",
-    href: "/resumes/Akash_K_AIML.pdf",
+    href: "/p3/resume/",
     filename: "Akash_K_AIML.pdf",
   },
 ];
@@ -170,7 +170,7 @@ export const PROJECTS: Project[] = [
     problem:
       "Concurrent seat reservations and retried payment callbacks can cause double-bookings, orphaned seat locks, or duplicate ticket orders under burst load.",
     architecture: [
-      "2-phase concurrency defense: Redis atomic SET NX EX Lua holds (10-min TTL + atomic multi-seat rollback) paired with PostgreSQL SELECT ... FOR UPDATE row locks and unique constraints.",
+      "2-phase concurrency defense: Redis SET NX EX seat holds (10-min TTL, ordered multi-seat rollback, token-checked Lua release) paired with PostgreSQL SELECT ... FOR UPDATE row locks and unique constraints.",
       "Idempotency-Key header enforcement for safe payment/checkout retries.",
       "Asynchronous ticket dispatch and analytics via Apache Kafka consumers.",
       "Containerized via Docker Compose + Nginx with 7 Kubernetes manifests (HPA, liveness/readiness probes), Micrometer Prometheus telemetry (/actuator/prometheus), GitHub Actions CI, and 32 passing JUnit 5 / Mockito tests.",
@@ -178,7 +178,7 @@ export const PROJECTS: Project[] = [
     verifiedMetrics: [
       "32 JUnit 5 / Mockito tests",
       "Prometheus + K8s (HPA) + CI/CD",
-      "10-min Lua TTL + atomic rollback",
+      "10-min seat holds + rollback",
     ],
     stack: [
       "Java 21",
@@ -213,6 +213,7 @@ export const PROJECTS: Project[] = [
       "Non-blocking @Async click-event ingestion (ThreadPoolTaskExecutor) with atomic PostgreSQL increments and salted SHA-256 IP hashing.",
     ],
     verifiedMetrics: [
+      "22 passing JUnit 5 tests",
       "~3.52T Base62 codes",
       "120 req/min/IP redirect limit",
       "30 req/min/user create limit",
@@ -278,12 +279,12 @@ export const PROJECTS: Project[] = [
     architecture: [
       "Built GitHub, Stripe, and Slack connectors supporting OAuth 2.0 authorization code flow (Redis 600s TTL state), Fernet encryption at rest, and proactive token refresh (<300s expiry).",
       "Constant-time HMAC webhook verification (X-Hub-Signature-256, Stripe-Signature, X-Slack-Signature), bidirectional 11-function JSON payload mapper, and Redis fixed-window rate limiting.",
-      "Terminal database dead-letter state (RequestStatus.DEAD) with manual replay, 5 architecture/integration runbooks in docs/, 82 passing Pytest tests, and ruff clean.",
+      "Terminal database dead-letter state (RequestStatus.DEAD) with manual replay, architecture, API, and deployment guides in docs/, 82 passing Pytest tests, and ruff clean.",
     ],
     verifiedMetrics: [
       "82 passing Pytest tests",
       "3 provider connectors",
-      "5 runbooks · ruff clean",
+      "OAuth + HMAC · ruff clean",
     ],
     stack: [
       "Python",
@@ -339,16 +340,16 @@ export const PROJECTS: Project[] = [
     trackLabel: "API & FDE",
     repoUrl: "https://github.com/Akashk2102/SupportOps",
     summary:
-      "Multi-role customer support platform decoupling RAG + LLM ticket triage into a custom Redis async worker with strict approval controls.",
+      "Multi-role customer support platform decoupling knowledge-base retrieval + LLM ticket triage into a custom Redis async worker with strict approval controls.",
     problem:
       "Synchronous LLM triage slows ticket ingestion, while unguarded AI drafts risk publishing unverified responses or colliding on concurrent agent edits.",
     architecture: [
-      "24 RBAC-protected REST endpoints serving 3 React 18 workspaces (Customer, Agent, Admin).",
+      "24 REST endpoints with role-based access serving 3 React 18 workspaces (Customer, Agent, Admin).",
       "Custom redis.asyncio job queue (LPUSH/BRPOP), sorted-set exponential backoff retries, Dead Letter Queue (supportops:ai_dlq), and FastAPI BackgroundTasks fallback.",
-      "Human-in-the-Loop approval enforced by PostgreSQL CheckConstraint, 409 Conflict idempotency guards, and immutable audit_logs; 26 passing Pytest tests.",
+      "Human-in-the-Loop approval enforced by PostgreSQL CheckConstraint, 409 Conflict idempotency guards, and immutable audit_logs; 27 passing Pytest tests.",
     ],
     verifiedMetrics: [
-      "26 passing Pytest tests",
+      "27 passing Pytest tests",
       "24 RBAC endpoints",
       "Redis DLQ + CheckConstraint",
     ],
@@ -358,7 +359,7 @@ export const PROJECTS: Project[] = [
       "Redis 7",
       "PostgreSQL 16",
       "React 18",
-      "RAG",
+      "Keyword Retrieval",
       "OpenAI / Gemini",
       "Docker",
       "Pytest",
@@ -378,7 +379,7 @@ export const PROJECTS: Project[] = [
     problem:
       "Dense semantic retrieval frequently fills tight prompt token budgets with near-duplicate examples, limiting algorithmic coverage for code generation.",
     architecture: [
-      "Processed NVIDIA OpenCodeReasoning with problem-id GroupShuffleSplit (70/10/20, zero overlap) and 19 algorithm tags audited against gold labels (0.8837 Micro F1, 0.9048 Precision, 0.8636 Recall).",
+      "Processed NVIDIA OpenCodeReasoning with problem-id GroupShuffleSplit (70/10/20, zero overlap) and 19 algorithm tags, audited on a small 12-case gold set (0.8837 Micro F1).",
       "Built vectorized train-only Okapi BM25 + all-MiniLM-L6-v2 FAISS fused via RRF (alpha=0.5, rrf_k=60) with a Stage-2 greedy diversity re-ranker (top-100 pool) benchmarked across 6 strategies and 3 seeds under a 1,500-token budget.",
       "Hybrid re-ranking reached 0.7506 gold Recall@K & 0.8889 gold MRR while cutting redundancy 44.3% (0.2555 vs 0.4588) in 6.42 ms/query; extended with a LangGraph stateful stderr-repair loop, FastMCP server (search_algorithmic_examples, tag_problem_algorithms, execute_python_sandbox), Gemini API + Ollama adapters, python -I sandbox runner, and 19 passing Pytest tests.",
     ],
@@ -447,12 +448,12 @@ export const PROJECTS: Project[] = [
       "Running unoptimized PyTorch vision models per request on CPU introduces latency overhead and inconsistent preprocessing under lighting shifts.",
     architecture: [
       "Implemented OpenCV Haar Cascade + CLAHE illumination normalization, BaselineEmotionCNN, and EmotionResNet18.",
-      "Exported ResNet-18 to ONNX Runtime, achieving a 2.34x CPU speedup (29.08 ms → 12.44 ms mean; 80.4 FPS, max_diff = 7e-7).",
+      "Exported ResNet-18 to ONNX Runtime with outputs matching PyTorch to within 1e-6, and benchmarked both on CPU (ONNX was faster in every recorded run).",
       "FastAPI inference service with once-on-startup model loading and eval() / torch.no_grad() mode, React/TS frontend, and 15 passing Pytest tests.",
     ],
     verifiedMetrics: [
-      "2.34x CPU speedup",
-      "12.44 ms mean · 80.4 FPS",
+      "ONNX matches PyTorch (<1e-6)",
+      "Repeatable CPU benchmark",
       "15 passing Pytest tests",
     ],
     stack: [
@@ -482,7 +483,7 @@ export const PROJECTS: Project[] = [
       "Calling an LLM on every memory read creates high tail latency and cost, while naive vector search leaks stale, opted-out, or cross-context facts.",
     architecture: [
       "Engineered a two-path architecture separating zero-LLM hot retrieval (<300 ms SLA) from policy-gated async Gemini/OpenAI extraction and consolidation.",
-      "Fused SQLite FTS5 BM25 lexical recall, cosine similarity scoring, query-coverage scaling, multiplicative recency decay, and TTL/tombstone filters to reach p50 = 0.386 ms and p95 = 3.431 ms.",
+      "Fused SQLite FTS5 BM25 lexical recall, TF-IDF cosine similarity (optional MiniLM embeddings), query-coverage scaling, multiplicative recency decay, and TTL/tombstone filters to reach p50 = 0.386 ms and p95 = 3.431 ms.",
       "Enforced transactional SQLite WAL commits (DELETE before UPSERT, slot_key supersession) behind deterministic PII/opt-out guardrails; passed 16/16 live Gemini chronological replay checkpoints ($0.00448/user/mo), 25/25 Pytest tests, and Ruff checks.",
     ],
     verifiedMetrics: [
@@ -494,7 +495,7 @@ export const PROJECTS: Project[] = [
       "Python 3.11",
       "FastAPI",
       "SQLite FTS5 / WAL",
-      "Sentence Transformers",
+      "TF-IDF / MiniLM",
       "Gemini API",
       "Pydantic",
       "Pytest",
@@ -505,7 +506,7 @@ export const PROJECTS: Project[] = [
     title: "GST Invoice Inbox",
     subtitle: "Multi-Tenant Document Ingestion & SQL Validation Engine",
     track: "memory",
-    trackLabel: "Memory & Vector DB",
+    trackLabel: "Document AI & SQL",
     repoUrl: "https://github.com/Akashk2102/gst-invoice-inbox",
     summary:
       "Multi-client PDF/image document ingestion, OCR preprocessing, and DuckDB/SQLAlchemy validation platform.",
@@ -514,12 +515,12 @@ export const PROJECTS: Project[] = [
     architecture: [
       "Built a multi-client, FY-isolated SQLAlchemy 2.0 + Pydantic v2 ingestion schema (Postgres-ready via DATABASE_URL) with watched-folder scanning and SHA-256 deduplication.",
       "Paired PyMuPDF native text extraction with OpenCV preprocessing (2400px upscale, bilateral denoise, Hough-line deskew, CLAHE) + Tesseract/RapidOCR and Gemini/OpenAI/Ollama structured extraction.",
-      "Benchmarked 150 synthetic invoices: 100.0% exact field accuracy across 90 text PDFs and 99.4% (+30.9 pp) OCR accuracy across 60 degraded scans, with DuckDB/Pandas registers and Docker Compose.",
+      "Benchmarked 150 synthetic invoices: 100.0% exact field accuracy across 90 text PDFs and 99.4% (+30.9 pp) OCR accuracy across 60 degraded scans, with DuckDB/Pandas registers, Docker Compose, and 56 passing Pytest tests.",
     ],
     verifiedMetrics: [
-      "100.0% accuracy (90 text PDFs)",
-      "99.4% OCR (+30.9 pp on 60 scans)",
-      "SQLAlchemy 2.0 + DuckDB + Docker",
+      "100% on 90 synthetic PDFs",
+      "99.4% OCR on 60 synthetic scans",
+      "56 passing Pytest tests",
     ],
     stack: [
       "Python",
@@ -555,7 +556,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "Spring Boot 3",
       "FastAPI",
       "PostgreSQL",
-      "Redis (Lua Locks & DLQ)",
+      "Redis (Locks & DLQ)",
       "Apache Kafka",
       "OAuth 2.0 & HMAC",
     ],
@@ -690,11 +691,11 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     highlights: ENGINEERING_HIGHLIGHTS,
     projectTrack: "all",
     projectsEyebrow: "Selected Engineering Work",
-    projectsHeading: "Production Systems & Research",
+    projectsHeading: "Tested Systems & Research",
     projectsDescription:
       "11 repositories spanning concurrency-safe Java backends, OAuth/webhook integration middleware, hybrid AI memory stores, and evaluated ML/RAG pipelines.",
     skillsDescription:
-      "Noticeable, production-verified core technologies across distributed backends, integration APIs, and applied AI.",
+      "Core technologies I have built and tested with across distributed backends, integration APIs, and applied AI.",
     skills: SKILL_CATEGORIES,
     contactHeading: "Open to SWE, Backend, FDE & AI/ML Internships",
     contactDescription:
@@ -710,7 +711,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       "SDE & Backend portfolio of Akash K (Bengaluru, 2027 B.Tech CSE): VelocitySeat concurrency locks, LinkSphere rate-limited redirects, and ShopSphere RBAC APIs.",
     headline: "Software Development Engineer · Distributed Systems & Concurrency-Safe Backends",
     tagline:
-      "B.Tech CSE Undergraduate (2027 Batch) building Java 21 & Spring Boot services with Redis Lua atomic holds, PostgreSQL row-level locking, Kafka event pipelines, and JUnit 5 test suites.",
+      "B.Tech CSE Undergraduate (2027 Batch) building Java 21 & Spring Boot services with atomic Redis seat holds, PostgreSQL row-level locking, Kafka event pipelines, and JUnit 5 test suites.",
     highlights: [
       {
         title: "Java 21 & Spring Boot 3",
@@ -718,7 +719,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         title: "Concurrency & ACID Safety",
-        description: "Redis SET NX EX Lua holds & SELECT ... FOR UPDATE",
+        description: "Redis SET NX EX holds & SELECT ... FOR UPDATE",
       },
       {
         title: "Async & Event Systems",
@@ -726,7 +727,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         title: "Verified Backend Testing",
-        description: "45 JUnit 5 / Mockito tests, Prometheus & K8s",
+        description: "67 JUnit 5 / Mockito tests, Prometheus & K8s",
       },
     ],
     projectTrack: "backend",
@@ -747,7 +748,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "Data & Messaging",
-        items: ["PostgreSQL", "Redis (Lua Locks & Rate Limiting)", "Apache Kafka", "React / Next.js"],
+        items: ["PostgreSQL", "Redis (Locks & Rate Limiting)", "Apache Kafka", "React / Next.js"],
       },
       {
         category: "Cloud & Testing",
@@ -766,8 +767,8 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     navLabel: "FDE",
     metaTitle: "Akash K — Forward Deployed Engineer | FastAPI, Webhooks & Agentic Integrations",
     metaDescription:
-      "Forward Deployed & Integration Engineering portfolio of Akash K: IntegrationHub (82 Pytest), ConnectFlow GraphQL/MCP/Gemini (41 Pytest), and SupportOps Redis DLQ (26 Pytest).",
-    headline: "Forward Deployed Engineer · Production APIs, Webhooks & Agentic Workflows",
+      "Forward Deployed & Integration Engineering portfolio of Akash K: IntegrationHub (82 Pytest), ConnectFlow GraphQL/MCP/Gemini (41 Pytest), and SupportOps Redis DLQ (27 Pytest).",
+    headline: "Forward Deployed Engineer · Secure APIs, Webhooks & Agentic Workflows",
     tagline:
       "B.Tech CSE Undergraduate (2027 Batch) shipping OAuth 2.0 connector middleware, constant-time HMAC webhook verification, async Redis DLQ workers, and HITL-gated Gemini/OpenAI automations.",
     highlights: [
@@ -785,7 +786,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         title: "Reliability & Recovery",
-        description: "Redis backoff + DLQ, runbooks & 149 Pytest tests",
+        description: "Redis backoff + DLQ, DB replay & 150 Pytest tests",
       },
     ],
     projectTrack: "fde",
@@ -828,7 +829,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       "AI / ML portfolio of Akash K: P04 Hybrid BM25+FAISS RAG (0.7506 gold Recall@K, 6.42 ms), FraudGuard XGBoost + SHAP (0.9763 ROC-AUC), and Emotix AI ONNX serving.",
     headline: "AI / ML Engineer · Hybrid RAG Retrieval, Leak-Free ML & Low-Latency Inference",
     tagline:
-      "B.Tech CSE Undergraduate (2027 Batch) building hybrid BM25 + FAISS re-ranking pipelines, leak-free chronological XGBoost models with SHAP & MLflow, and ONNX-accelerated PyTorch APIs.",
+      "B.Tech CSE Undergraduate (2027 Batch) building hybrid BM25 + FAISS re-ranking pipelines, leak-free chronological XGBoost models with SHAP & MLflow, and PyTorch APIs served through ONNX Runtime.",
     highlights: [
       {
         title: "Hybrid RAG & Re-Ranking",
@@ -840,7 +841,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         title: "PyTorch & ONNX Runtime",
-        description: "ResNet-18 CPU optimization (2.34x speedup)",
+        description: "ResNet-18 export with verified output parity",
       },
       {
         title: "Rigorous Offline Evals",
@@ -930,7 +931,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "Ingestion & Backends",
-        items: ["FastAPI", "Pydantic", "PyMuPDF", "OpenCV & OCR", "OpenAI / Gemini RAG", "Async Queues"],
+        items: ["FastAPI", "Pydantic", "PyMuPDF", "OpenCV & OCR", "OpenAI / Gemini", "Async Queues"],
       },
       {
         category: "Evals & Infrastructure",

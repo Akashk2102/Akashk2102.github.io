@@ -27,7 +27,7 @@ Computer Science & Engineering undergraduate (2027 Batch, CGPA: 8.38/10) at Daya
   <tr>
     <td width="50%" valign="top">
       <samp>01 · ROLE-TAILORED PERSONAS</samp><br>
-      Dedicated routes for <a href="https://akashk2102.github.io/">Overview</a>, <a href="https://akashk2102.github.io/p1">SDE / Backend (/p1)</a>, <a href="https://akashk2102.github.io/p2">FDE / Integrations (/p2)</a>, and <a href="https://akashk2102.github.io/p3">AI / ML (/p3)</a> with persona-specific highlights, skill matrices, and resume downloads.
+      Dedicated routes for <a href="https://akashk2102.github.io/">Overview</a>, <a href="https://akashk2102.github.io/p1">SDE / Backend (/p1)</a>, <a href="https://akashk2102.github.io/p2">FDE / Integrations (/p2)</a>, and <a href="https://akashk2102.github.io/p3">AI / ML (/p3)</a> with persona-specific highlights, skill matrices, and web resumes.
     </td>
     <td width="50%" valign="top">
       <samp>02 · ARCHITECTURE DRAWERS</samp><br>
@@ -50,15 +50,15 @@ Computer Science & Engineering undergraduate (2027 Batch, CGPA: 8.38/10) at Daya
 
 |                 | Project                                | What it is                                                                                 | Code |
 | :-------------- | :------------------------------------- | :----------------------------------------------------------------------------------------- | :--- |
-| <samp>01</samp> | **VelocitySeat**                       | Distributed ticket booking engine (Java 21, Spring Boot, Redis Lua locks, Kafka, K8s HPA) | [Repo](https://github.com/Akashk2102/Velocityseat) |
+| <samp>01</samp> | **VelocitySeat**                       | Distributed ticket booking engine (Java 21, Spring Boot, Redis seat locks, Kafka, K8s HPA) | [Repo](https://github.com/Akashk2102/Velocityseat) |
 | <samp>02</samp> | **LinkSphere**                         | Base62 URL shortener with Redis cache-aside redirects, rate limits & `@Async` analytics    | [Repo](https://github.com/Akashk2102/LinkSphere) |
 | <samp>03</samp> | **ShopSphere**                         | E-commerce platform (37 REST endpoints, Spring Security JWT/RBAC, ACID locks, Prometheus)  | [Repo](https://github.com/Akashk2102/Shopsphere) |
 | <samp>04</samp> | **IntegrationHub**                     | OAuth 2.0 + Fernet multi-service connector & HMAC webhook middleware (82 Pytest tests)     | [Repo](https://github.com/Akashk2102/IntegrationHub) |
 | <samp>05</samp> | **ConnectFlow**                        | Async FastAPI REST/GraphQL + Gemini tool calling, MCP server & HITL gating (41 Pytest)     | [Repo](https://github.com/Akashk2102/ConnectFlow) |
-| <samp>06</samp> | **SupportOps**                         | AI agent triage platform (24 RBAC APIs, `redis.asyncio` DLQ, React 18/TS, 26 Pytest)      | [Repo](https://github.com/Akashk2102/SupportOps) |
+| <samp>06</samp> | **SupportOps**                         | AI agent triage platform (24 RBAC APIs, `redis.asyncio` DLQ, React 18/TS, 27 Pytest)      | [Repo](https://github.com/Akashk2102/SupportOps) |
 | <samp>07</samp> | **P04 — Algorithmic Diversity RAG**    | BM25+FAISS hybrid RAG (`0.7506` gold Recall@K), LangGraph repair loop & FastMCP server     | [Repo](https://github.com/Akashk2102/p04-algorithmic-diversity) |
 | <samp>08</samp> | **FraudGuard**                         | Chronological leak-free XGBoost (`0.7869` PR-AUC), SHAP, MLflow & DuckDB SQL drift API     | [Repo](https://github.com/Akashk2102/FraudGuard) |
-| <samp>09</samp> | **Emotix AI**                          | 7-class facial expression classifier (PyTorch ResNet-18 → ONNX Runtime, `80.4 FPS` CPU)    | [Repo](https://github.com/Akashk2102/emotixAI) |
+| <samp>09</samp> | **Emotix AI**                          | 7-class facial expression classifier (PyTorch ResNet-18 → ONNX Runtime, 15 Pytest tests)  | [Repo](https://github.com/Akashk2102/emotixAI) |
 | <samp>10</samp> | **TensorPass AI Connect (OSS)**        | External PR `#700` (`ChatView.tsx` + Playwright E2E) & Issue `#704` (`McpToolSource`)      | [PR #700](https://github.com/tensorpass/aiconnect/pull/700) · [Issue #704](https://github.com/tensorpass/aiconnect/issues/704) |
 
 ## <samp>[ 03 / 04 ]</samp> · Built with

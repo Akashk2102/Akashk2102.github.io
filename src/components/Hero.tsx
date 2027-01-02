@@ -62,7 +62,7 @@ export function Hero({ persona = "all" }: HeroProps) {
       ? "EVALUATED ML & RAG PIPELINES."
       : persona === "memory"
       ? "LOW-LATENCY AI MEMORY & VECTOR SEARCH."
-      : "SYSTEMS THAT SCALE UNDER LOAD.";
+      : "BACKENDS, APIS & AI. BUILT AND TESTED.";
 
   return (
     <section
@@ -76,7 +76,7 @@ export function Hero({ persona = "all" }: HeroProps) {
         className="pointer-events-none relative mx-auto hidden max-w-[1440px] lg:block lg:h-0"
         aria-hidden="true"
       >
-        <div className="lg:absolute lg:right-[14vw] lg:top-[128px] lg:h-[440px] lg:w-[440px] xl:h-[490px] xl:w-[490px]">
+        <div className="opacity-30 lg:absolute lg:right-[14vw] lg:top-[128px] lg:h-[440px] lg:w-[440px] xl:h-[490px] xl:w-[490px]">
           <DitherCanvas variant="cluster" cellSize={5} interactive />
         </div>
       </div>
@@ -93,7 +93,10 @@ export function Hero({ persona = "all" }: HeroProps) {
                 AK
               </span>
               <span className="truncate text-[var(--paper-80)]">
-                {PROFILE.batchBadge} · {PROFILE.cgpaBadge} · OPEN FOR SWE / FDE / AI ROLES
+                <span className="hidden lg:inline">
+                  {PROFILE.batchBadge} · {PROFILE.cgpaBadge} ·{" "}
+                </span>
+                OPEN FOR SWE / FDE / AI ROLES
               </span>
               <span className="hidden items-center gap-1 border-l border-[var(--line-strong)] pl-3 text-[var(--accent)] sm:inline-flex">
                 Write <ArrowUpRight className="h-3 w-3" />
@@ -133,11 +136,6 @@ export function Hero({ persona = "all" }: HeroProps) {
               </button>
             </div>
           </dl>
-        </div>
-
-        {/* Mobile Dither Preview */}
-        <div className="my-4 h-56 w-full lg:hidden">
-          <DitherCanvas variant="cluster" cellSize={5} interactive />
         </div>
 
         {/* Middle Hero Copy + Giant Wordmark / Quick Index */}
@@ -219,6 +217,11 @@ export function Hero({ persona = "all" }: HeroProps) {
               </ul>
             </nav>
           </div>
+        </div>
+
+        {/* Mobile dither preview, kept below the copy and buttons */}
+        <div className="my-4 h-56 w-full lg:hidden">
+          <DitherCanvas variant="cluster" cellSize={5} interactive />
         </div>
 
         {/* Bottom 4 Engineering Pillars + Scroll indicator */}
