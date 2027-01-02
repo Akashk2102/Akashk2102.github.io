@@ -9,7 +9,7 @@ import {
   PROFILE,
   getPersonaBasePath,
   getPersonaConfig,
-  getProjectsForPersona,
+  getResumeProjects,
   type PortfolioPersonaKey,
   type Project,
 } from "@/data/portfolio";
@@ -27,9 +27,8 @@ export function ResumeSheet({ persona = "all" }: ResumeSheetProps) {
   const base = getPersonaBasePath(persona);
   const backHref = base ? `${base}/` : "/";
 
-  // Main portfolio shows the combined resume with flagship best projects;
-  // each persona route (/p1, /p2, /p3, /p4) renders its tailored project set.
-  const sheetProjects: Project[] = getProjectsForPersona(persona);
+  // Each resume lists its strongest projects, which can differ from the track's portfolio page.
+  const sheetProjects: Project[] = getResumeProjects(persona);
 
   return (
     <div className="mx-auto max-w-[960px] px-4 pb-24 pt-10 sm:px-8 print:max-w-none print:p-0">

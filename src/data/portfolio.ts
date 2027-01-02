@@ -21,6 +21,7 @@ export interface PersonaConfig {
   highlights: HighlightItem[];
   projectTrack: "all" | ProjectTrack;
   projectIds?: readonly string[];
+  resumeProjectIds?: readonly string[];
   projectsEyebrow: string;
   projectsHeading: string;
   projectsDescription: string;
@@ -541,7 +542,6 @@ export const PROJECTS: Project[] = [
     subtitle: "Multi-Tenant Document Ingestion & SQL Validation Engine",
     track: "memory",
     trackLabel: "Document AI & SQL",
-    repoUrl: "https://github.com/Akashk2102/gst-invoice-inbox",
     summary:
       "Multi-client PDF/image document ingestion, OCR preprocessing, and DuckDB/SQLAlchemy validation platform.",
     problem:
@@ -667,8 +667,8 @@ export const OPEN_SOURCE: OpenSourceItem[] = [
     repo: "tensorpass/aiconnect",
     title: "TensorPass AI Connect — PR #700 & Issue #704",
     summary:
-      "Fixed failed pre-tool turn omission and retry UX in ChatView.tsx with unit and Playwright E2E coverage (Issue #476), and filed a standalone Node.js reproduction for McpToolSource listTools failures (Issue #704).",
-    status: "PR #700 Open · Issue #704 Backlog",
+      "Reported an McpToolSource error-handling bug with a standalone Node.js reproduction (Issue #704, closed as completed), and submitted a retry fix for failed chat turns with unit and Playwright E2E tests (PR #700, not merged).",
+    status: "Issue #704 Completed · PR #700 Closed, Not Merged",
     prUrl: "https://github.com/tensorpass/aiconnect/pull/700",
     issueUrl: "https://github.com/tensorpass/aiconnect/issues/704",
   },
@@ -725,6 +725,8 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     tagline: PROFILE.tagline,
     highlights: ENGINEERING_HIGHLIGHTS,
     projectTrack: "all",
+    /** Strongest projects for this resume; the portfolio page keeps its own track list. */
+    resumeProjectIds: ["velocityseat", "agent-memory-service", "supportops", "fraudguard"],
     projectsEyebrow: "Selected Engineering Work",
     projectsHeading: "Tested Systems & Research",
     projectsDescription:
@@ -766,6 +768,8 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
     ],
     projectTrack: "backend",
+    /** Strongest projects for this resume; the portfolio page keeps its own track list. */
+    resumeProjectIds: ["velocityseat", "agent-memory-service", "linksphere"],
     projectsEyebrow: "Backend & Distributed Systems",
     projectsHeading: "Core SDE Engineering Projects",
     projectsDescription:
@@ -779,7 +783,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "Backend & Concurrency",
-        items: ["Spring Boot 3", "Spring Security (JWT)", "JPA / Hibernate", "REST APIs", "Microservices"],
+        items: ["Spring Boot 3", "FastAPI", "Spring Security (JWT)", "JPA / Hibernate", "REST APIs", "Microservices"],
       },
       {
         category: "Data & Messaging",
@@ -884,6 +888,8 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
     ],
     projectTrack: "aiml",
+    /** Strongest projects for this resume; the portfolio page keeps its own track list. */
+    resumeProjectIds: ["agent-memory-service", "p04-algorithmic-diversity", "fraudguard"],
     projectsEyebrow: "Applied ML, Retrieval & Inference",
     projectsHeading: "AI / ML & Retrieval Systems",
     projectsDescription:
@@ -943,6 +949,8 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
     ],
     projectTrack: "memory",
+    /** Strongest projects for this resume; the portfolio page keeps its own track list. */
+    resumeProjectIds: ["agent-memory-service", "harmony-memory", "p04-algorithmic-diversity", "gst-invoice-inbox"],
     projectIds: [
       "agent-memory-service",
       "harmony-memory",
@@ -1017,6 +1025,14 @@ export function getProjectsForPersona(persona: PortfolioPersonaKey): Project[] {
     );
   }
   return PROJECTS.filter((p) => p.track === config.projectTrack);
+}
+
+export function getResumeProjects(persona: PortfolioPersonaKey): Project[] {
+  const ids = PERSONA_CONFIGS[persona].resumeProjectIds;
+  if (!ids) return getProjectsForPersona(persona);
+  return ids
+    .map((id) => PROJECTS.find((p) => p.id === id))
+    .filter((p): p is Project => p !== undefined);
 }
 
 export function getSkillsForPersona(persona: PortfolioPersonaKey): SkillCategory[] {
