@@ -8,7 +8,7 @@ import { PROJECTS } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "All Projects — Akash K",
   description:
-    "Complete engineering index of all 11 repositories across Distributed Java/Spring Boot backends, FastAPI integrations, AI Memory systems, and Applied AI/ML pipelines.",
+    "Complete engineering index of all 12 projects across Distributed Java/Spring Boot backends, FastAPI integrations, AI Memory systems, and Applied AI/ML pipelines.",
 };
 
 export default function AllProjectsPage() {

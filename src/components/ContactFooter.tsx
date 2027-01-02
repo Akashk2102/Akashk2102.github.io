@@ -262,7 +262,7 @@ export function ContactFooter({ persona = "all" }: ContactFooterProps) {
 
           <div className="flex flex-col items-start justify-between gap-2 border-t border-[var(--line)] py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--paper-40)] sm:flex-row sm:items-center">
             <span>© {PROFILE.name} — {PROFILE.location}</span>
-            <span>All {PROJECTS.length} Systems Verified on GitHub</span>
+            <span>{PROJECTS.length} Projects · Built and Tested</span>
           </div>
         </div>
       </footer>

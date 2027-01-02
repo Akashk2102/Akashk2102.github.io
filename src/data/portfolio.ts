@@ -37,7 +37,8 @@ export interface Project {
   subtitle: string;
   track: ProjectTrack;
   trackLabel: string;
-  repoUrl: string;
+  /** Leave out while the repository is private; the code links are then hidden. */
+  repoUrl?: string;
   summary: string;
   problem: string;
   architecture: string[];
@@ -117,7 +118,7 @@ export const ENGINEERING_HIGHLIGHTS: HighlightItem[] = [
   },
   {
     title: "Automated Testing",
-    description: "352 passing tests across 11 projects",
+    description: "696 passing tests across 12 projects",
   },
 ];
 
@@ -149,11 +150,11 @@ export const RESUME_TRACKS: ResumeTrack[] = [
 ];
 
 export const PROJECT_TRACKS: { id: "all" | ProjectTrack; label: string; count: number }[] = [
-  { id: "all", label: "All", count: 11 },
+  { id: "all", label: "All", count: 12 },
   { id: "backend", label: "Backend & SDE", count: 3 },
   { id: "fde", label: "API & FDE", count: 3 },
   { id: "aiml", label: "AI / ML & GenAI", count: 3 },
-  { id: "memory", label: "AI Memory & Ingestion", count: 2 },
+  { id: "memory", label: "AI Memory & Ingestion", count: 3 },
 ];
 
 export const PROJECTS: Project[] = [
@@ -502,6 +503,39 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "agent-memory-service",
+    title: "Agent Memory Service",
+    subtitle: "Explainable Agent Memory with Decay & Right to Erasure",
+    track: "memory",
+    trackLabel: "Memory & Vector DB",
+    summary:
+      "Self-hosted memory for AI agents that explains every recall score, retires outdated facts, and can permanently forget a person on request.",
+    problem:
+      "Agents that remember everything return outdated facts, cannot explain why a memory was chosen, and leave personal data behind in embeddings and summaries after a deletion request.",
+    architecture: [
+      "Async FastAPI service on PostgreSQL 16 + pgvector (HNSW) with local MiniLM embeddings; every recall returns its meaning, recency, importance, and strength scores. No paid API needed.",
+      "Single-transaction erasure removes a person's events, embeddings, summaries, and source links, then issues a Deletion Certificate with exact counts and a SHA-256 hash.",
+      "Scheduled expiry, decay, and consolidation jobs with per-category retention rules, plus hashed agent API keys, rate limits, and an audit log.",
+      "Evaluated on 160 questions over synthetic data: newer-fact precedence raised right-memory-first from 68.8% to 77.5% and ranked the current fact above the old one in 65 of 65 cases. Decay cost 2 questions; consolidation left 27% fewer distinct memories.",
+      "Ships with a Python SDK, sample agent, Admin Console, Docker Compose, and 344 passing Pytest tests.",
+    ],
+    verifiedMetrics: [
+      "344 passing Pytest tests",
+      "65/65 new facts ranked above old",
+      "Erasure + Deletion Certificate",
+    ],
+    stack: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL 16",
+      "pgvector",
+      "MiniLM Embeddings",
+      "asyncio",
+      "Docker",
+      "Pytest",
+    ],
+  },
+  {
     id: "gst-invoice-inbox",
     title: "GST Invoice Inbox",
     subtitle: "Multi-Tenant Document Ingestion & SQL Validation Engine",
@@ -538,6 +572,7 @@ export const PROJECTS: Project[] = [
 
 export const FEATURED_PROJECT_IDS = [
   "velocityseat",
+  "agent-memory-service",
   "harmony-memory",
   "p04-algorithmic-diversity",
   "integrationhub",
@@ -644,7 +679,7 @@ export const PERSONA_NAV_LINKS: PersonaNavLink[] = [
     id: "all",
     label: "All Tracks",
     shortLabel: "Overview",
-    description: "Complete 11-project engineering overview across SDE, FDE, AI/ML & Memory Systems",
+    description: "Complete 12-project engineering overview across SDE, FDE, AI/ML & Memory Systems",
     href: "/",
   },
   {
@@ -693,7 +728,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsEyebrow: "Selected Engineering Work",
     projectsHeading: "Tested Systems & Research",
     projectsDescription:
-      "11 repositories spanning concurrency-safe Java backends, OAuth/webhook integration middleware, hybrid AI memory stores, and evaluated ML/RAG pipelines.",
+      "12 projects spanning concurrency-safe Java backends, OAuth/webhook integration middleware, hybrid AI memory stores, and evaluated ML/RAG pipelines.",
     skillsDescription:
       "Core technologies I have built and tested with across distributed backends, integration APIs, and applied AI.",
     skills: SKILL_CATEGORIES,
@@ -885,7 +920,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     navLabel: "Vector DB",
     metaTitle: "Akash K — AI Memory Systems, Vector Search & SQL Retrieval Engineering",
     metaDescription:
-      "AI Memory Systems & Vector DB portfolio of Akash K: Harmony Memory (0.386 ms p50 hybrid store), P04 BM25+FAISS RAG (0.7506 Recall@K, 6.42 ms), GST Invoice PDF ingestion, and SupportOps PostgreSQL 16.",
+      "AI Memory Systems & Vector DB portfolio of Akash K: Agent Memory Service (pgvector recall, decay & erasure), Harmony Memory (0.386 ms p50 hybrid store), P04 BM25+FAISS RAG (0.7506 Recall@K, 6.42 ms), GST Invoice PDF ingestion, and SupportOps PostgreSQL 16.",
     headline: "AI Memory Systems · Vector Search, Hybrid Retrieval & SQL Pipelines",
     tagline:
       "B.Tech CSE Undergraduate (2027 Batch) engineering sub-4ms persistent agent memory stores, BM25 + FAISS hybrid RAG benchmarks, multi-format PDF/doc ingestion pipelines, and PostgreSQL 16 / SQLAlchemy backends.",
@@ -909,6 +944,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     ],
     projectTrack: "memory",
     projectIds: [
+      "agent-memory-service",
       "harmony-memory",
       "p04-algorithmic-diversity",
       "gst-invoice-inbox",
@@ -917,7 +953,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
     projectsEyebrow: "Memory Stores, Retrieval & Ingestion",
     projectsHeading: "AI Memory & Vector DB Systems",
     projectsDescription:
-      "4 focused systems covering persistent agent memory retrieval, dense/lexical hybrid ranking benchmarks, multi-format document ingestion, and PostgreSQL 16 async pipelines.",
+      "5 focused systems covering explainable agent memory with right to erasure, dense/lexical hybrid ranking benchmarks, multi-format document ingestion, and PostgreSQL 16 async pipelines.",
     skillsDescription:
       "Databases, hybrid vector + keyword retrieval, document ingestion pipelines, and automated latency/recall evaluation.",
     skills: [
@@ -927,7 +963,7 @@ export const PERSONA_CONFIGS: Record<PortfolioPersonaKey, PersonaConfig> = {
       },
       {
         category: "Vector Search & Memory",
-        items: ["FAISS", "BM25", "RRF Hybrid Search", "Sentence Transformers", "Cosine Similarity", "Chunking & TTL"],
+        items: ["pgvector", "FAISS", "BM25", "RRF Hybrid Search", "Sentence Transformers", "Cosine Similarity", "Chunking & TTL"],
       },
       {
         category: "Ingestion & Backends",

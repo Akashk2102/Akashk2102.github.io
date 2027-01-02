@@ -82,16 +82,18 @@ export default async function ProjectCaseStudyPage({
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)] transition-opacity hover:opacity-90"
-              >
-                <Github className="h-4 w-4" />
-                <span>View Source on GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-2 border border-[var(--accent)] bg-[var(--accent)] px-5 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink)] transition-opacity hover:opacity-90"
+                >
+                  <Github className="h-4 w-4" />
+                  <span>View Source on GitHub</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
               <Link
                 href={
                   project.track === "backend"

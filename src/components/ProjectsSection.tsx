@@ -151,15 +151,17 @@ export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
                     View details
                   </Link>
 
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center justify-center gap-1.5 border border-[var(--line-strong)] bg-transparent px-4 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    <span>View code</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center justify-center gap-1.5 border border-[var(--line-strong)] bg-transparent px-4 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      <span>View code</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </article>
             );
@@ -180,7 +182,7 @@ export function ProjectsSection({ persona = "all" }: ProjectsSectionProps) {
                 PROJECTS
               </span>
               <p className="mt-3 text-xs leading-relaxed text-[var(--paper-60)]">
-                Browse the complete index of all {PROJECTS.length} repositories with architecture decisions, benchmarks, and links.
+                Browse the complete index of all {PROJECTS.length} projects with architecture decisions, benchmarks, and links.
               </p>
             </div>
             <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--paper)] group-hover:text-[var(--accent)]">

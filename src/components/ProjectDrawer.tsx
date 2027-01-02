@@ -147,16 +147,18 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
 
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-              >
-                <Github className="h-3.5 w-3.5" />
-                <span>GitHub Repo</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              {project.repoUrl && (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-[var(--line-strong)] bg-[var(--ink)] px-4 py-2 font-mono text-xs uppercase tracking-[0.1em] text-[var(--paper)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                >
+                  <Github className="h-3.5 w-3.5" />
+                  <span>GitHub Repo</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
             </div>
           </motion.div>
         </div>

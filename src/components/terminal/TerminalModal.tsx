@@ -169,7 +169,7 @@ export function TerminalModal() {
             { kind: "output", text: `Track:   ${proj.trackLabel}` },
             { kind: "output", text: `Problem: ${proj.problem}` },
             ...proj.verifiedMetrics.map((m) => ({ kind: "accent" as const, text: `  ✓ ${m}` })),
-            { kind: "output", text: `Repo:    ${proj.repoUrl}` },
+            { kind: "output", text: `Repo:    ${proj.repoUrl ?? "private"}` },
             { kind: "output", text: `Tip: run 'open ${proj.id}' to view the full case study page.` },
           ]);
           return;

@@ -59,7 +59,8 @@ Computer Science & Engineering undergraduate (2027 Batch, CGPA: 8.38/10) at Daya
 | <samp>07</samp> | **P04 — Algorithmic Diversity RAG**    | BM25+FAISS hybrid RAG (`0.7506` gold Recall@K), LangGraph repair loop & FastMCP server     | [Repo](https://github.com/Akashk2102/p04-algorithmic-diversity) |
 | <samp>08</samp> | **FraudGuard**                         | Chronological leak-free XGBoost (`0.7869` PR-AUC), SHAP, MLflow & DuckDB SQL drift API     | [Repo](https://github.com/Akashk2102/FraudGuard) |
 | <samp>09</samp> | **Emotix AI**                          | 7-class facial expression classifier (PyTorch ResNet-18 → ONNX Runtime, 15 Pytest tests)  | [Repo](https://github.com/Akashk2102/emotixAI) |
-| <samp>10</samp> | **TensorPass AI Connect (OSS)**        | External PR `#700` (`ChatView.tsx` + Playwright E2E) & Issue `#704` (`McpToolSource`)      | [PR #700](https://github.com/tensorpass/aiconnect/pull/700) · [Issue #704](https://github.com/tensorpass/aiconnect/issues/704) |
+| <samp>10</samp> | **Agent Memory Service**               | Explainable agent memory on PostgreSQL 16 + pgvector with decay & erasure (344 Pytest)     | Private |
+| <samp>11</samp> | **TensorPass AI Connect (OSS)**        | External PR `#700` (`ChatView.tsx` + Playwright E2E) & Issue `#704` (`McpToolSource`)      | [PR #700](https://github.com/tensorpass/aiconnect/pull/700) · [Issue #704](https://github.com/tensorpass/aiconnect/issues/704) |
 
 ## <samp>[ 03 / 04 ]</samp> · Built with
 

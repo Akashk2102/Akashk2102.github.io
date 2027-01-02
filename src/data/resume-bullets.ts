@@ -42,6 +42,11 @@ export const RESUME_BULLETS: Record<string, readonly string[]> = {
     "Exported a ResNet-18 pipeline to ONNX Runtime with outputs matching PyTorch to within 1e-6.",
     "Serves 7-class predictions through FastAPI with lighting normalization; 15 passing Pytest tests.",
   ],
+  "agent-memory-service": [
+    "Built an async memory service on PostgreSQL 16 and pgvector that explains every recall with separate meaning, recency, importance, and strength scores.",
+    "Erases a person's events, embeddings, and summaries in one transaction and issues a hashed Deletion Certificate.",
+    "Raised right-memory-first accuracy from 68.8% to 77.5% on 160 synthetic-data questions; 344 passing Pytest tests.",
+  ],
   "harmony-memory": [
     "Achieved 0.386 ms p50 and 3.431 ms p95 hybrid retrieval with no LLM call on the read path.",
     "Kept estimated cost to $0.0045/user/month by moving LLM extraction to a policy-gated async path.",

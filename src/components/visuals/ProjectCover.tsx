@@ -99,6 +99,16 @@ const PREVIEW_META: Record<
       "[pytest]    15 passed | FastAPI inference service",
     ],
   },
+  "agent-memory-service": {
+    windowTitle: "agent-memory · recall-and-erasure",
+    badge: "344 TESTS PASS",
+    cmd: "$ docker compose run --rm tests",
+    lines: [
+      "[recall]    meaning + recency + importance + strength scores",
+      "[erasure]   events, embeddings & summaries -> certificate",
+      "[pytest]    344 passed | PostgreSQL 16 + pgvector",
+    ],
+  },
   "harmony-memory": {
     windowTitle: "harmony-memory · retrieval-engine",
     badge: "0.386ms P50",
